@@ -29,18 +29,34 @@ jobs:
           cache: npm
           cache-dependency-path: bibotane-king/package-lock.json
 
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
       - name: Install dependencies
         run: npm ci
 
       - name: Run tests
         run: npm test
 
-      - name: Build (Vite)
+      - name: Build web (Vite)
         run: npm run build
 
-      - name: Upload build artifact
+      - name: Build Android APK (Capacitor)
+        run: npx cap build android
+
+      - name: Upload build artifact (web)
         uses: actions/upload-artifact@v4
         with:
           name: bibotane-king-dist
           path: bibotane-king/dist
+          if-no-files-found: error
+
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: bibotane-king-apk
+          path: bibotane-king/android/app/build/outputs/apk/debug/*.apk
           if-no-files-found: error

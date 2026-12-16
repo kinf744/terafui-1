@@ -12,6 +12,7 @@ Application web de jeux de ludo (type Ludo King), jouable **seul** (contre l'IA)
   audio se font peer-to-peer via WebRTC (mesh de paires) avec un serveur STUN
   public. Le micro est diffusé via `getUserMedia` et les SDP/ICE sont relayés
   par le serveur de signaling.
+- **Application Android** : le projet est enveloppé avec [Capacitor](https://capacitorjs.com/) ; la plateforme Android est générée dans `bibotane-king/android` et le workflow CI assemble un APK (`app-debug.apk`).
 - **Domaine `vlo.kingom.ggff.net`** : point de contact entre le VPS et
   l'application. Le client se connecte au serveur de signaling sur
   `wss://vlo.kingom.ggff.net/ws` et le serveur sert aussi les fichiers du
@@ -75,8 +76,10 @@ Le client utilise `API_BASE = 'https://vlo.kingom.ggff.net'` et le chemin
 
 Le build de l'application est **uniquement** réalisé par GitHub Actions
 (`.github/workflows/bibotane-king.yml` à la racine du dépôt) : le workflow
-installe les dépendances (`npm ci`), lance les tests (`npm test`) puis le
-build Vite (`npm run build`) et publie l'artifact `dist`.
+installe les dépendances (`npm ci`), lance les tests (`npm test`), build le
+web avec Vite (`npm run build`), puis assemble l'APK Android avec
+`npx cap build android` (Capacitor) et publie les artefacts `dist` et le
+APK (`bibotane-king-apk`).
 
 En local, seuls les tests peuvent être lancés : `npm test`.
 
