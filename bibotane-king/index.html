@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BIBOTANE KING</title>
+    <style>
+      body { font-family: sans-serif; margin: 20px; }
+      .screen { display: block; }
+      .screen[hidden] { display: none; }
+      .board { display: inline-block; }
+      .row { display: flex; }
+      .cell { width: 26px; height: 26px; margin: 1px; box-sizing: border-box; border: 1px solid #ccc; }
+      .cell.safe { background: #eee; }
+      .cell.red { background: #f66; }
+      .cell.green { background: #6f6; }
+      .cell.blue { background: #66f; }
+      .cell.yellow { background: #ff6; }
+    </style>
+  </head>
+  <body>
+    <div id="view-menu" class="screen">
+      <h1>BIBOTANE KING</h1>
+      <button id="btn-solo">Jouer seul (contre l'IA)</button>
+      <button id="btn-multi">Rejoindre / Créer une partie</button>
+    </div>
+
+    <div id="view-lobby" class="screen" hidden>
+      <h2>Salon</h2>
+      <p>Code du salon : <span id="room-code"></span></p>
+      <ul id="room-players"></ul>
+      <button id="btn-join">Rejoindre avec un code</button>
+      <input id="join-code" placeholder="CODE" maxlength="4" />
+      <button id="btn-voice">Micro : on/off</button>
+      <button id="btn-leave">Quitter le salon</button>
+    </div>
+
+    <div id="view-game" class="screen" hidden>
+      <h2 id="game-title">Partie</h2>
+      <div id="board"></div>
+      <div id="dice-area"></div>
+      <div id="status"></div>
+      <div id="controls"></div>
+      <button id="btn-leave-game">Quitter</button>
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

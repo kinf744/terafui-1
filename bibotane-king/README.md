@@ -1,0 +1,93 @@
+# BIBOTANE KING
+
+Application web de jeux de ludo (type Ludo King), jouable **seul** (contre l'IA) ou **avec d'autres joueurs situés dans des pays/régions différents**.
+
+## Fonctionnalités
+
+- **Mode solo** : 1 humain + 3 joueurs IA (mouvements IA par `chooseMove`).
+- **Mode multi** : création/rejoindre un salon (code à 4 lettres) ; le salon
+  supporte actuellement 2 joueurs. Les états de partie sont synchronisés
+  via le serveur de signaling (message `state`).
+- **Communication audio** : activation du micro par joueur ; les échanges
+  audio se font peer-to-peer via WebRTC (mesh de paires) avec un serveur STUN
+  public. Le micro est diffusé via `getUserMedia` et les SDP/ICE sont relayés
+  par le serveur de signaling.
+- **Domaine `vlo.kingom.ggff.net`** : point de contact entre le VPS et
+  l'application. Le client se connecte au serveur de signaling sur
+  `wss://vlo.kingom.ggff.net/ws` et le serveur sert aussi les fichiers du
+  build (statique).
+
+## Architecture
+
+```
+bibotane-king/
+├── index.html                 # UI (menu, salon, plateau)
+├── vite.config.js
+├── package.json
+├── src/
+│   ├── main.js                # point d'entrée
+│   ├── net/client.js          # client WebSocket (signaling)
+│   ├── net/config.js          # base URL du domaine, STUN
+│   ├── engine/                # moteur Ludo (vendored, MIT — terminal-ludo)
+│   ├── ludo/driver.js         # logique de tours (dé, choix, 6 streak…)
+│   ├── voice/voiceManager.js  # WebRTC mesh (STUN, mic)
+│   └── ui/app.js              # menu, salon, rendu plateau, contrôles
+└── server/
+    └── signaling-server.js   # serveur WS (/ws) + statique (dist/)
+```
+
+Le moteur Ludo est basé sur l'implémentation open source
+[terminal-ludo](https://github.com/rohan4naik/CLI-Ludo) (MIT), convertie en ESM.
+
+## Domaine et déploiement (VPS)
+
+Le domaine `vlo.kingom.ggff.net` pointe déjà vers l'IP du VPS
+(204.152.219.23). Sur le VPS :
+
+1. Lancer le serveur de signaling (`node bibotane-king/server/signaling-server.js`)
+   avec `ROOT` pointant vers le dossier `dist` après build.
+2. Exposer le WebSocket sur `/ws` et servir les fichiers statiques :
+
+```nginx
+server {
+  listen 443 ssl;
+  server_name vlo.kingom.ggff.net;
+  # ssl_certificate / ssl_certificate_key ...;
+
+  location /ws {
+    proxy_pass http://127.0.0.1:8080;
+    proxy_http_version 1.1;
+    proxy_set_header Upgrade $http_upgrade;
+    proxy_set_header Connection "upgrade";
+    proxy_set_header Host $host;
+  }
+
+  location / {
+    proxy_pass http://127.0.0.1:8080;
+  }
+}
+```
+
+Le client utilise `API_BASE = 'https://vlo.kingom.ggff.net'` et le chemin
+`/ws` (voir `src/net/config.js`).
+
+## Build et tests
+
+Le build de l'application est **uniquement** réalisé par GitHub Actions
+(`.github/workflows/bibotane-king.yml` à la racine du dépôt) : le workflow
+installe les dépendances (`npm ci`), lance les tests (`npm test`) puis le
+build Vite (`npm run build`) et publie l'artifact `dist`.
+
+En local, seuls les tests peuvent être lancés : `npm test`.
+
+## Qualité du code
+
+Nous avons suivi les principes de la skill moderne
+[addyosmani/agent-skills](https://github.com/addyosmani/agent-skills)
+(TDD, code review à cinq axes, contraintes, simplification, sécurité,
+performance).
+
+## Licence
+
+- Code BIBOTANE KING : voir le dépôt.
+- Moteur Ludo vendored : MIT — [terminal-ludo](https://github.com/rohan4naik/CLI-Ludo).

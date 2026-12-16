@@ -1,0 +1,20 @@
+{
+  "name": "bibotane-king",
+  "version": "1.0.0",
+  "description": "BIBOTANE KING - application de jeux de ludo (Ludo King) avec modes solo/multi et communication audio",
+  "type": "module",
+  "scripts": {
+    "test": "node --test",
+    "build": "vite build",
+    "dev": "vite"
+  },
+  "dependencies": {
+    "ws": "^8.18.0"
+  },
+  "devDependencies": {
+    "vite": "^5.4.0"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
