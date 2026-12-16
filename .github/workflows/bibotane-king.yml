@@ -44,6 +44,9 @@ jobs:
       - name: Build web (Vite)
         run: npm run build
 
+      - name: Sync Android project (Capacitor)
+        run: npx cap sync android
+
       - name: Build Android APK (Capacitor)
         run: npx cap build android
 
