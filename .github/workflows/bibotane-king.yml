@@ -47,8 +47,9 @@ jobs:
       - name: Sync Android project (Capacitor)
         run: npx cap sync android
 
-      - name: Build Android APK (Capacitor)
-        run: npx cap build android
+      - name: Build Android APK (Debug)
+        run: ./gradlew assembleDebug --no-daemon
+        working-directory: bibotane-king/android
 
       - name: Upload build artifact (web)
         uses: actions/upload-artifact@v4

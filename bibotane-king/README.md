@@ -77,8 +77,9 @@ Le client utilise `API_BASE = 'https://vlo.kingom.ggff.net'` et le chemin
 Le build de l'application est **uniquement** réalisé par GitHub Actions
 (`.github/workflows/bibotane-king.yml` à la racine du dépôt) : le workflow
 installe les dépendances (`npm ci`), lance les tests (`npm test`), build le
-web avec Vite (`npm run build`), puis assemble l'APK Android avec
-`npx cap build android` (Capacitor) et publie les artefacts `dist` et le
+web avec Vite (`npm run build`), puis assemble l'APK debug Android
+(`./gradlew assembleDebug` dans `bibotane-king/android`, après `npx cap sync android`)
+et publie les artefacts `dist` et le
 APK (`bibotane-king-apk`).
 
 En local, seuls les tests peuvent être lancés : `npm test`.
