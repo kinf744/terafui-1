@@ -63,6 +63,12 @@ export function registerUser(db, { username, password, displayName }) {
   // Profil initial (0 XP) et wallet de bienvenue (1000 pièces, 100 diamants).
   run(db, 'INSERT INTO profiles (user_id) VALUES (?)', [id]);
   run(db, 'INSERT INTO wallets (user_id, coins, diamonds) VALUES (?, 1000, 100)', [id]);
+  // Assets de départ : avatar actif + 2 avatars possédés, cadre classique.
+  run(db, 'UPDATE users SET avatar = ? WHERE id = ?', ['av-1', id]);
+  for (const av of ['av-1', 'av-2', 'av-3', 'av-4']) {
+    run(db, 'INSERT OR IGNORE INTO user_avatars (user_id, avatar_id) VALUES (?, ?)', [id, av]);
+  }
+  run(db, 'INSERT OR IGNORE INTO user_frames (user_id, frame_id) VALUES (?, ?)', [id, 'frame-classic']);
   return get(db, 'SELECT * FROM users WHERE id = ?', [id]);
 }
 

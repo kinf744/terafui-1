@@ -121,10 +121,21 @@ test('amis: demande, réponse, liste, blocage', async () => {
 });
 
 test('chat: salon et privé', async () => {
-  const regCarol = await req('POST', '/api/register', { body: { username: 'carol', password: 'secret3' } });
+  // Utilisateurs locaux (autonome).
+  const regAlice = await req('POST', '/api/register', { body: { username: 'chat_alice', password: 'secret1' } });
+  const alice = regAlice.json.user;
+  const loginAlice = await req('POST', '/api/login', { body: { username: 'chat_alice', password: 'secret1' } });
+  const aliceToken = loginAlice.json.token;
+  const regCarol = await req('POST', '/api/register', { body: { username: 'chat_carol', password: 'secret2' } });
   const carol = regCarol.json.user;
-  const carolLogin = await req('POST', '/api/login', { body: { username: 'carol', password: 'secret3' } });
+  const carolLogin = await req('POST', '/api/login', { body: { username: 'chat_carol', password: 'secret2' } });
   const carolToken = carolLogin.json.token;
+
+  // Alice et Carol doivent être amis pour le chat privé.
+  const reqAC = await req('POST', '/api/friends/request', { token: aliceToken, body: { userId: carol.id } });
+  assert.equal(reqAC.status, 201);
+  const acceptAC = await req('POST', '/api/friends/respond', { token: carolToken, body: { requestId: reqAC.json.requestId, accept: true } });
+  assert.equal(acceptAC.status, 200);
 
   const roomMsg = await req('POST', '/api/chat/message', { token: aliceToken, body: { room: 'ABCD', text: 'salut le salon' } });
   assert.equal(roomMsg.status, 201);
@@ -141,9 +152,16 @@ test('chat: salon et privé', async () => {
   assert.equal(privList.json.messages.length, 1, JSON.stringify(privList));
 
   // Carol voit la conversation privée (message d'Alice).
-  const aliceId = (await req('GET', '/api/me', { token: aliceToken })).json.id;
-  const carolPriv = await req('GET', '/api/chat/with/' + aliceId, { token: carolToken });
+  const carolPriv = await req('GET', '/api/chat/with/' + alice.id, { token: carolToken });
   assert.equal(carolPriv.json.messages.length, 1, JSON.stringify(carolPriv));
+
+  // Un message privé entre non-amis est rejeté.
+  const regDave = await req('POST', '/api/register', { body: { username: 'chat_dave', password: 'secret3' } });
+  const dave = regDave.json.user;
+  const daveLogin = await req('POST', '/api/login', { body: { username: 'chat_dave', password: 'secret3' } });
+  const daveToken = daveLogin.json.token;
+  const privNoFriend = await req('POST', '/api/chat/message', { token: aliceToken, body: { to: dave.id, text: 'salut dave' } });
+  assert.equal(privNoFriend.status, 400);
 });
 
 test('économie: achat, inventaire, VIP', async () => {
