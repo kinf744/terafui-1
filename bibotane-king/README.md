@@ -79,6 +79,40 @@ server {
 Le client utilise `API_BASE = 'https://vlo.kingom.ggff.net'` et le chemin
 `/ws` (voir `src/net/config.js`).
 
+## Backend (comptes, profils, amis, chat, économie, VIP, tournois)
+
+Un second serveur HTTP (port `PORT_BACKEND`, défaut 8081) expose une API
+REST sous `/api/*`, sur une base SQLite persistante
+(`node:sqlite`, intégré à Node ≥ 22.5 ; aucune dépendance ajoutée).
+
+Démarrage :
+
+```bash
+node bibotane-king/server/backend/main.js
+```
+
+Base par défaut : `bibotane-king/server/backend/bibotane-backend.db`
+(override avec `DB_PATH`).
+
+Endpoints clés :
+
+- Auth : `POST /api/register`, `POST /api/login`, `POST /api/logout`
+  (session par Bearer token).
+- Profil : `GET /api/me`, `PUT /api/profile`,
+  `POST /api/profile/result` (enregistre un résultat de partie : +50 XP
+  pour une victoire, ajustement des statistiques).
+- Amis : `GET /api/friends`, `POST /api/friends/request`,
+  `POST /api/friends/respond`, `DELETE /api/friends/remove`,
+  `POST /api/friends/block`, `DELETE /api/friends/unblock`.
+- Chat : `POST /api/chat/message`, `GET /api/chat/room/:code`,
+  `GET /api/chat/with/:userId`.
+- Économie : `GET /api/wallet`, `GET /api/inventory`,
+  `GET /api/transactions`, `POST /api/shop/purchase`, `POST /api/vip/subscribe`,
+  `GET /api/vip`.
+- Tournois : `POST /api/tournaments`, `GET /api/tournaments`.
+
+Mots de passe : hachés avec scrypt (`salt:hash`), jamais en clair.
+
 ## Build et tests
 
 Le build de l'application est **uniquement** réalisé par GitHub Actions
