@@ -4,6 +4,8 @@ Application web de jeux de ludo (type Ludo King), jouable **seul** (contre l'IA)
 
 ## Fonctionnalités
 
+- **Interface moderne** : menu, salon et partie stylés (thème sombre,
+  glassmorphism, animations de transition).
 - **Mode solo** : 1 humain + 3 joueurs IA (mouvements IA par `chooseMove`).
 - **Mode multi** : création/rejoindre un salon (code à 4 lettres) ; le salon
   supporte actuellement 2 joueurs. Les états de partie sont synchronisés

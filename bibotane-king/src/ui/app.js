@@ -184,8 +184,15 @@ function watchVoiceStates(roomObj) {
     if (msg.t !== 'voice' || msg.room !== roomObj.code) return;
     voiceStates[msg.from] = msg.enabled;
     maybeInitiateVoice();
+    updateVoiceButton();
   };
   sigClient.on(h, 'voice');
+}
+
+function updateVoiceButton() {
+  const el = $('btn-voice');
+  if (!el) return;
+  el.textContent = voiceStates[myId] === true ? 'Micro : on' : 'Micro : off';
 }
 
 
@@ -343,6 +350,7 @@ function toggleVoice() {
   const enabled = voiceStates[myId] !== true;
   voiceStates[myId] = enabled;
   sigClient.send({ t: 'voice', room: room.code, from: myId, enabled });
+  updateVoiceButton();
 }
 
 // Initialise le VoiceManager pour la salle et démarre les paires
@@ -360,6 +368,7 @@ function setupVoiceForRoom(roomObj, id) {
   // Conserver l'état du micro déjà défini dans le salon.
   voiceStates[id] = voiceStates[id] ?? false;
   maybeInitiateVoice();
+  updateVoiceButton();
   // Si le micro était déjà activé dans le salon, on l'active dans le VoiceManager.
   if (voiceStates[id] === true) {
     voiceManager.enable().catch((e) => console.error(e));

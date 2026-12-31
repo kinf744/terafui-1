@@ -5,17 +5,117 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>BIBOTANE KING</title>
     <style>
-      body { font-family: sans-serif; margin: 20px; }
-      .screen { display: block; }
+      :root {
+        color-scheme: dark;
+        --bg: #0b1020;
+        --panel: rgba(255, 255, 255, 0.06);
+        --panel-border: rgba(255, 255, 255, 0.12);
+        --text: #e8ecf8;
+        --muted: #9aa4c0;
+        --accent1: #7c3aed;
+        --accent2: #06b6d4;
+        --danger: #ef4444;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        font-family: 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif;
+        color: var(--text);
+        background:
+          radial-gradient(1200px 600px at 15% -10%, rgba(124, 58, 237, 0.35), transparent 60%),
+          radial-gradient(1000px 500px at 110% 110%, rgba(6, 182, 212, 0.25), transparent 60%),
+          var(--bg);
+      }
+      .screen {
+        display: block;
+        max-width: 540px;
+        margin: 48px auto;
+        padding: 32px 28px;
+        background: var(--panel);
+        border: 1px solid var(--panel-border);
+        border-radius: 20px;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+        backdrop-filter: blur(12px);
+        animation: fadeSlide 0.35s ease;
+      }
       .screen[hidden] { display: none; }
-      .board { display: inline-block; }
+      h1 {
+        margin: 0 0 8px;
+        font-size: 2.4rem;
+        text-align: center;
+        background: linear-gradient(90deg, var(--accent1), var(--accent2));
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+        animation: titleGlow 3s ease-in-out infinite alternate;
+      }
+      h2 { margin: 0 0 16px; font-size: 1.5rem; }
+      p { color: var(--muted); }
+      button {
+        font: inherit;
+        color: var(--text);
+        background: linear-gradient(135deg, var(--accent1), var(--accent2));
+        border: none;
+        border-radius: 12px;
+        padding: 12px 18px;
+        margin: 6px 6px 0 0;
+        cursor: pointer;
+        box-shadow: 0 6px 18px rgba(6, 182, 212, 0.25);
+        transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease;
+      }
+      button:hover { transform: translateY(-2px); filter: brightness(1.1); box-shadow: 0 10px 26px rgba(6, 182, 212, 0.4); }
+      button:active { transform: translateY(0); }
+      button.secondary {
+        background: rgba(255, 255, 255, 0.08);
+        border: 1px solid var(--panel-border);
+        box-shadow: none;
+      }
+      input {
+        font: inherit;
+        color: var(--text);
+        background: rgba(255, 255, 255, 0.08);
+        border: 1px solid var(--panel-border);
+        border-radius: 10px;
+        padding: 10px 12px;
+        margin: 6px 6px 0 0;
+        outline: none;
+      }
+      input:focus { border-color: var(--accent2); }
+      @keyframes fadeSlide {
+        from { opacity: 0; transform: translateY(14px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+      @keyframes titleGlow {
+        from { filter: drop-shadow(0 0 0 rgba(124, 58, 237, 0)); }
+        to { filter: drop-shadow(0 0 18px rgba(6, 182, 212, 0.6)); }
+      }
+      @keyframes popIn {
+        from { opacity: 0; transform: translateY(4px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+      button:active { transform: scale(0.97); }
+      ul#room-players { list-style: none; padding: 0; margin: 12px 0; }
+      ul#room-players li {
+        padding: 8px 12px;
+        margin: 4px 0;
+        background: rgba(255, 255, 255, 0.06);
+        border: 1px solid var(--panel-border);
+        border-radius: 10px;
+      }
+      .board { display: flex; flex-wrap: wrap; justify-content: center; gap: 2px; margin: 16px 0; }
       .row { display: flex; }
-      .cell { width: 26px; height: 26px; margin: 1px; box-sizing: border-box; border: 1px solid #ccc; }
-      .cell.safe { background: #eee; }
-      .cell.red { background: #f66; }
-      .cell.green { background: #6f6; }
-      .cell.blue { background: #66f; }
-      .cell.yellow { background: #ff6; }
+      .cell { width: 26px; height: 26px; margin: 1px; box-sizing: border-box; border: 1px solid rgba(255, 255, 255, 0.15); border-radius: 4px; }
+      .cell.safe { background: #2a3350; }
+      .cell.red { background: #ef4444; }
+      .cell.green { background: #22c55e; }
+      .cell.blue { background: #3b82f6; }
+      .cell.yellow { background: #eab308; }
+      #status { min-height: 1.4em; color: var(--muted); }
+      #dice-area { min-height: 1.4em; margin: 8px 0; color: var(--muted); }
+      #controls { min-height: 44px; }
+      #controls button { margin-bottom: 8px; animation: popIn 0.2s ease; }
+      #room-code { color: var(--accent2); font-weight: 600; }
     </style>
   </head>
   <body>
@@ -32,7 +132,7 @@
       <button id="btn-join">Rejoindre avec un code</button>
       <input id="join-code" placeholder="CODE" maxlength="4" />
       <button id="btn-voice">Micro : on/off</button>
-      <button id="btn-leave">Quitter le salon</button>
+      <button id="btn-leave" class="secondary">Quitter le salon</button>
     </div>
 
     <div id="view-game" class="screen" hidden>
@@ -41,7 +141,7 @@
       <div id="dice-area"></div>
       <div id="status"></div>
       <div id="controls"></div>
-      <button id="btn-leave-game">Quitter</button>
+      <button id="btn-leave-game" class="secondary">Quitter</button>
     </div>
 
     <script type="module" src="/src/main.js"></script>
