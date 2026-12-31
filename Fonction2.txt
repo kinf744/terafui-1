@@ -1,0 +1,563 @@
+MISSION PRINCIPALE : TRANSFORMATION COMPLÈTE DE BIBOTANE KING EN UNE APPLICATION DE LUD0 MULTIJOUEUR DE NIVEAU PROFESSIONNEL
+
+Tu es un ingénieur logiciel senior spécialisé dans le développement de jeux mobiles multijoueurs, les architectures backend, les systèmes temps réel, les interfaces Android/iOS, les systèmes économiques de jeux vidéo et les applications commerciales avec achats intégrés.
+
+Tu travailles directement sur mon projet existant : BIBOTANE KING.
+
+Ton objectif est de faire évoluer considérablement cette application en intégrant un ensemble de fonctionnalités comparables à celles de Ludo King, notamment ses fonctionnalités gratuites, premium, multijoueurs, sociales, compétitives et économiques.
+
+Il ne s'agit pas de créer une simple copie visuelle de Ludo King, mais de développer une application indépendante, complète, originale et professionnelle proposant une expérience de jeu aussi riche, voire meilleure.
+
+Tu dois implémenter les fonctionnalités réellement dans mon projet, et non simplement me proposer des idées ou rédiger un rapport.
+
+---
+
+PHASE 1 — AUDIT COMPLET DU PROJET EXISTANT
+
+Avant toute modification, effectue une analyse approfondie de l'intégralité du projet BIBOTANE KING.
+
+Examine notamment :
+
+1. L'architecture générale du projet.
+2. Les langages et frameworks utilisés.
+3. L'organisation des dossiers et fichiers.
+4. Le système de navigation.
+5. Le moteur de jeu Ludo.
+6. Les règles actuelles du jeu.
+7. Le système multijoueur.
+8. Le backend et les API.
+9. La base de données.
+10. Le système d'authentification.
+11. La gestion des utilisateurs.
+12. Le système de profils.
+13. Les fonctionnalités déjà opérationnelles.
+14. Les fonctionnalités partiellement développées.
+15. Les fonctionnalités manquantes.
+16. Les éventuels bugs et failles de sécurité.
+17. Les performances et la consommation de ressources.
+
+IMPORTANT :
+
+- Ne remplace pas inutilement les fonctionnalités existantes.
+- Ne détruis pas les parties fonctionnelles du projet.
+- Ne modifie pas arbitrairement l'architecture.
+- Réutilise les composants déjà disponibles lorsqu'ils sont adaptés.
+- Préserve les données existantes.
+- Identifie les dépendances avant toute modification.
+- Ne crée pas de fonctionnalités fictives dont les boutons ne font rien.
+
+Après cet audit, établis une feuille de route technique et commence immédiatement l'implémentation.
+
+PHASE 2 — MOTEUR DE JEU LUDO COMPLET
+
+Développe un moteur de jeu complet avec toutes les règles nécessaires.
+
+Fonctionnalités :
+
+- Plateau de Ludo complet.
+- Quatre couleurs : rouge, vert, jaune et bleu.
+- Quatre pions par joueur.
+- Déplacement des pions selon les résultats des dés.
+- Lancer de dés animé.
+- Gestion des six.
+- Sortie des pions de la base.
+- Capture des pions adverses.
+- Cases protégées.
+- Cases de départ.
+- Parcours individuel de chaque couleur.
+- Couloirs d'arrivée.
+- Arrivée finale.
+- Détection automatique du gagnant.
+- Gestion des égalités lorsque le mode les autorise.
+- Validation automatique des déplacements.
+- Gestion des déplacements impossibles.
+- Gestion des tours.
+- Gestion des joueurs absents.
+- Abandon et déconnexion.
+- Reconnexion à une partie.
+- Reprise d'une partie interrompue.
+
+Prévoir plusieurs variantes de règles configurables.
+
+Le moteur doit être fiable et empêcher les tricheries liées aux déplacements ou aux résultats des dés.
+
+PHASE 3 — TOUS LES MODES DE JEU
+
+Implémente les différents modes de jeu :
+
+A. Mode hors ligne
+
+- Jouer contre l'ordinateur.
+- Jouer contre plusieurs intelligences artificielles.
+- Jouer à deux sur le même appareil.
+- Jouer à trois sur le même appareil.
+- Jouer à quatre sur le même appareil.
+- Choisir les couleurs.
+- Choisir la difficulté de l'intelligence artificielle.
+- Rejouer immédiatement.
+- Configurer les règles.
+
+B. Mode multijoueur en ligne
+
+- Jouer contre des joueurs du monde entier.
+- Matchmaking automatique.
+- Parties à deux joueurs.
+- Parties à trois joueurs.
+- Parties à quatre joueurs.
+- Création de parties privées.
+- Création de parties publiques.
+- Rejoindre une partie avec un code.
+- Inviter des amis.
+- Accepter ou refuser une invitation.
+- Liste des joueurs présents dans une salle.
+- Affichage du statut des joueurs.
+- Détection des déconnexions.
+- Reconnexion automatique.
+- Reprise de partie après interruption.
+- Gestion des abandons.
+- Remplacement éventuel d'un joueur déconnecté par une intelligence artificielle.
+
+C. Mode équipe
+
+- Deux contre deux.
+- Équipes personnalisables.
+- Communication entre coéquipiers.
+- Classement des équipes.
+- Historique des résultats.
+
+D. Mode compétition
+
+- Tournois.
+- Matchs éliminatoires.
+- Tournois publics.
+- Tournois privés.
+- Compétitions quotidiennes.
+- Compétitions hebdomadaires.
+- Classements des compétiteurs.
+- Récompenses des gagnants.
+
+PHASE 4 — SYSTÈME SOCIAL COMPLET
+
+Développe un véritable réseau social intégré au jeu.
+
+Profils utilisateurs
+
+- Photo de profil.
+- Pseudonyme.
+- Identifiant unique.
+- Niveau du joueur.
+- Expérience XP.
+- Nombre de parties jouées.
+- Nombre de victoires.
+- Nombre de défaites.
+- Taux de victoire.
+- Historique des matchs.
+- Récompenses obtenues.
+- Badges.
+- Statut en ligne ou hors ligne.
+- Personnalisation du profil.
+
+Gestion des amis
+
+- Ajouter un ami.
+- Supprimer un ami.
+- Envoyer une invitation.
+- Accepter une demande.
+- Refuser une demande.
+- Voir les amis connectés.
+- Rejoindre la partie d'un ami lorsque cela est autorisé.
+- Inviter un ami à jouer.
+- Bloquer un utilisateur.
+- Signaler un comportement abusif.
+
+Communication
+
+- Chat textuel pendant les parties.
+- Messages rapides prédéfinis.
+- Émojis.
+- Réactions.
+- Messages privés entre amis.
+- Notifications des messages.
+- Contrôle des utilisateurs pouvant envoyer des messages.
+- Système de modération.
+
+Si le chat vocal est techniquement pertinent, développe également une communication vocale facultative dans les salons compatibles.
+
+PHASE 5 — SYSTÈME ÉCONOMIQUE ET MONNAIES VIRTUELLES
+
+Développe un système économique complet.
+
+Prévoir plusieurs monnaies virtuelles distinctes :
+
+1. Pièces.
+2. Diamants.
+3. Points d'expérience.
+4. Jetons de compétition, si nécessaire.
+
+Fonctionnalités
+
+- Gagner des pièces en jouant.
+- Gagner des pièces après une victoire.
+- Recevoir des récompenses quotidiennes.
+- Gagner des diamants grâce à des missions.
+- Acheter des pièces.
+- Acheter des diamants.
+- Utiliser les monnaies pour acheter des objets.
+- Historique des transactions.
+- Historique des récompenses.
+- Bonus de connexion.
+- Bonus d'activité.
+- Coffres de récompenses.
+- Roue de la fortune.
+- Récompenses aléatoires.
+- Missions quotidiennes.
+- Missions hebdomadaires.
+- Défis spéciaux.
+- Événements saisonniers.
+
+Le système économique doit être entièrement contrôlé par le backend.
+
+Ne jamais faire confiance au solde envoyé par le client Android.
+
+Toutes les transactions doivent être vérifiées côté serveur et protégées contre les doubles dépenses et les manipulations.
+
+PHASE 6 — BOUTIQUE ET PERSONNALISATION PREMIUM
+
+Créer une boutique complète avec les catégories suivantes :
+
+Dés
+
+- Dés classiques.
+- Dés colorés.
+- Dés animés.
+- Dés premium.
+- Dés exclusifs.
+- Collections de dés.
+- Effets visuels lors du lancer.
+
+Pions
+
+- Pions classiques.
+- Pions personnalisés.
+- Pions premium.
+- Pions animés.
+- Collections spéciales.
+
+Plateaux
+
+- Plateau classique.
+- Plateau moderne.
+- Plateau sombre.
+- Plateau lumineux.
+- Plateau nature.
+- Plateau futuriste.
+- Plateaux saisonniers.
+- Plateaux premium.
+
+Autres personnalisations
+
+- Avatars.
+- Cadres de profil.
+- Fonds de profil.
+- Animations.
+- Effets de victoire.
+- Effets de défaite.
+- Emotes.
+- Thèmes sonores.
+- Effets sonores personnalisés.
+
+Prévoir des objets gratuits, des objets achetables avec des monnaies virtuelles et des objets premium.
+
+Les achats doivent être réellement fonctionnels et les objets achetés doivent être conservés dans l'inventaire du joueur.
+
+PHASE 7 — ABONNEMENT PREMIUM BIBOTANE KING
+
+Créer un système d'abonnement inspiré du modèle King Pass de Ludo King, mais avec une identité propre à BIBOTANE KING.
+
+Nom proposé : BIBOTANE VIP.
+
+Prévoir :
+
+- Abonnement mensuel.
+- Abonnement annuel.
+- Offre d'essai si elle est autorisée.
+- Renouvellement automatique selon les règles du magasin.
+- Gestion des abonnements expirés.
+- Restauration des achats.
+- Historique des abonnements.
+
+Avantages VIP
+
+- Expérience sans publicité.
+- Récompenses quotidiennes supplémentaires.
+- Bonus de pièces.
+- Bonus d'expérience.
+- Dés exclusifs.
+- Pions exclusifs.
+- Plateaux exclusifs.
+- Cadres de profil VIP.
+- Emotes exclusives.
+- Récompenses supplémentaires.
+- Accès à des missions premium.
+- Accès à des événements spéciaux.
+- Personnalisation avancée.
+
+Prévoir également un système de progression premium avec des paliers de récompenses gratuits et VIP.
+
+IMPORTANT : les abonnements et achats doivent respecter les systèmes de facturation Google Play et Apple App Store lorsque ces plateformes sont utilisées.
+
+Ne simule jamais un achat comme s'il avait été payé.
+
+PHASE 8 — PUBLICITÉS ET MONÉTISATION
+
+Intégrer un système publicitaire configurable.
+
+Prévoir :
+
+- Bannières publicitaires.
+- Publicités interstitielles.
+- Publicités récompensées.
+- Publicités après certaines parties.
+- Publicités donnant des pièces.
+- Publicités donnant des récompenses.
+- Publicités permettant de multiplier certaines récompenses.
+
+Créer un système permettant de désactiver les publicités pour les abonnés VIP selon les conditions de leur abonnement.
+
+Éviter les publicités excessives qui détériorent l'expérience de jeu.
+
+PHASE 9 — CLASSEMENTS ET PROGRESSION
+
+Créer un système complet de progression.
+
+Expérience
+
+- XP.
+- Niveaux.
+- Progression.
+- Récompenses de niveau.
+- Badges.
+- Succès.
+- Objectifs.
+
+Classements
+
+- Classement mondial.
+- Classement national.
+- Classement régional lorsque les données le permettent.
+- Classement entre amis.
+- Classement quotidien.
+- Classement hebdomadaire.
+- Classement mensuel.
+- Classement des meilleurs joueurs.
+- Classement des meilleurs joueurs par nombre de victoires.
+
+Les classements doivent être calculés à partir de données fiables côté serveur.
+
+PHASE 10 — NOTIFICATIONS
+
+Développer un système de notifications :
+
+- Invitation à une partie.
+- Demande d'ami.
+- Acceptation d'une demande.
+- Ami connecté.
+- Récompense disponible.
+- Mission terminée.
+- Tournoi disponible.
+- Début d'un événement.
+- Récompense quotidienne.
+- Message reçu.
+- Abonnement bientôt expiré.
+- Informations importantes.
+
+Prévoir les notifications internes et push selon les capacités de l'architecture existante.
+
+PHASE 11 — PARAMÈTRES ET EXPÉRIENCE UTILISATEUR
+
+Ajouter un menu de paramètres complet :
+
+- Son activé/désactivé.
+- Musique activée/désactivée.
+- Volume.
+- Vibrations.
+- Langue.
+- Notifications.
+- Confidentialité.
+- Gestion du compte.
+- Modification du pseudonyme.
+- Déconnexion.
+- Suppression du compte.
+- Assistance.
+- Conditions d'utilisation.
+- Politique de confidentialité.
+- Gestion des utilisateurs bloqués.
+
+Prévoir une interface responsive, fluide et adaptée aux petits écrans Android.
+
+PHASE 12 — BACKEND, SÉCURITÉ ET ANTI-TRICHE
+
+La sécurité est une priorité.
+
+Développer ou renforcer :
+
+- Authentification sécurisée.
+- Gestion des sessions.
+- Validation des requêtes.
+- Protection contre les injections.
+- Protection contre les abus d'API.
+- Limitation des requêtes.
+- Vérification des transactions.
+- Protection des monnaies virtuelles.
+- Protection des achats.
+- Protection contre les faux résultats.
+- Validation serveur des mouvements.
+- Génération et validation sécurisées des dés.
+- Protection contre les doubles transactions.
+- Détection des comportements suspects.
+- Journalisation des événements importants.
+- Sauvegardes de données.
+- Gestion des erreurs.
+- Contrôle des accès administrateurs.
+
+Le serveur doit être l'autorité finale concernant les résultats, les déplacements, les récompenses et les transactions des parties en ligne.
+
+PHASE 13 — PANNEAU D'ADMINISTRATION
+
+Si le projet possède déjà un panneau d'administration, examine-le et améliore-le.
+
+Sinon, étudie la possibilité d'en développer un.
+
+Prévoir :
+
+- Gestion des utilisateurs.
+- Consultation des profils.
+- Gestion des comptes suspendus.
+- Gestion des signalements.
+- Gestion des tournois.
+- Gestion des récompenses.
+- Gestion des monnaies virtuelles.
+- Gestion des objets de la boutique.
+- Gestion des abonnements.
+- Gestion des événements.
+- Gestion des publicités.
+- Statistiques globales.
+- Historique des transactions.
+- Journaux de sécurité.
+- Configuration des paramètres du jeu.
+
+Toutes les opérations administratives sensibles doivent être authentifiées, autorisées et journalisées.
+
+PHASE 14 — QUALITÉ, PERFORMANCE ET COMPATIBILITÉ
+
+L'application doit être :
+
+- Rapide.
+- Fluide.
+- Stable.
+- Optimisée pour les appareils Android peu puissants.
+- Compatible avec différentes tailles d'écran.
+- Économe en batterie.
+- Économe en données mobiles.
+- Capable de gérer les connexions instables.
+- Résistante aux déconnexions.
+- Facile à maintenir.
+
+Optimiser les animations et les communications réseau.
+
+Prévoir une gestion correcte des erreurs réseau et des reprises de connexion.
+
+PHASE 15 — TESTS ET VALIDATION
+
+Tester réellement toutes les fonctionnalités développées.
+
+Effectuer notamment :
+
+1. Tests du moteur Ludo.
+2. Tests des règles de déplacement.
+3. Tests des captures.
+4. Tests des parties à deux joueurs.
+5. Tests des parties à quatre joueurs.
+6. Tests des parties privées.
+7. Tests des invitations.
+8. Tests des déconnexions.
+9. Tests des reconnexions.
+10. Tests du chat.
+11. Tests des monnaies.
+12. Tests de la boutique.
+13. Tests des achats.
+14. Tests des abonnements.
+15. Tests des publicités.
+16. Tests des classements.
+17. Tests de sécurité.
+18. Tests de charge du backend.
+
+Ne déclare jamais une fonctionnalité terminée si elle n'a pas été vérifiée.
+
+---
+
+MÉTHODE DE TRAVAIL OBLIGATOIRE
+
+Ne tente pas de tout modifier simultanément sans comprendre les dépendances.
+
+Travaille par lots indépendants et cohérents.
+
+Pour chaque lot :
+
+1. Analyse les fichiers concernés.
+2. Identifie les composants réutilisables.
+3. Définis les modifications nécessaires.
+4. Implémente réellement les fonctionnalités.
+5. Effectue les tests.
+6. Corrige les bugs découverts.
+7. Vérifie que les anciennes fonctionnalités fonctionnent toujours.
+8. Documente les changements.
+9. Passe au lot suivant.
+
+Ne t'arrête pas après avoir rédigé le plan d'action.
+
+Continue l'implémentation jusqu'à ce que les fonctionnalités prévues soient réellement développées ou qu'une dépendance technique précise empêche leur réalisation.
+
+Ne crée pas de faux boutons, de faux écrans, de données fictives présentées comme réelles ou de fonctionnalités simulées.
+
+Si une API externe, un compte développeur, une clé API ou une configuration de facturation est nécessaire, identifie précisément cette dépendance et prépare l'intégration sans inventer de credentials.
+
+Ne copie aucun code propriétaire, logo, nom commercial, illustration ou ressource protégée de Ludo King. Crée une identité visuelle originale pour BIBOTANE KING.
+
+RAPPORT FINAL OBLIGATOIRE
+
+À la fin de chaque lot, fournis :
+
+- Les fonctionnalités analysées.
+- Les fonctionnalités déjà présentes.
+- Les fonctionnalités ajoutées.
+- Les fichiers créés.
+- Les fichiers modifiés.
+- Les bugs corrigés.
+- Les tests exécutés.
+- Les tests réussis.
+- Les problèmes encore présents.
+- Les dépendances externes nécessaires.
+
+Présente également un tableau de progression :
+
+Module| État| Tests
+Moteur Ludo| À vérifier| À vérifier
+Multijoueur| À vérifier| À vérifier
+Profils| À vérifier| À vérifier
+Amis et chat| À vérifier| À vérifier
+Boutique| À vérifier| À vérifier
+Monnaies| À vérifier| À vérifier
+VIP| À vérifier| À vérifier
+Publicités| À vérifier| À vérifier
+Tournois| À vérifier| À vérifier
+Classements| À vérifier| À vérifier
+Sécurité| À vérifier| À vérifier
+
+Les états doivent refléter la situation réelle du code, et non des suppositions.
+
+OBJECTIF FINAL :
+
+Faire de BIBOTANE KING une plateforme de Ludo complète, avec une expérience de jeu professionnelle, des fonctionnalités gratuites et premium, un véritable multijoueur en ligne, une économie virtuelle, un système social, des compétitions, des personnalisations et une architecture sécurisée et évolutive.
+
+Commence maintenant par l'audit complet du projet existant, puis passe directement à l'implémentation progressive des fonctionnalités manquantes.
