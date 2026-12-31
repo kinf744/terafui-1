@@ -78,12 +78,11 @@ test('signaling server: salon, micro, signal et état', async () => {
     const sig = await sigP;
     assert.equal(sig.data.kind, 'candidate');
 
-    const stateP = waitFor(a, (m) => m.t === 'state');
-    const stateBP = waitFor(b, (m) => m.t === 'state' && m.state.v === 1);
+    // L'état falsifié est rejeté : le serveur est autoritaire.
+    const errP = waitFor(a, (m) => m.t === 'state_error');
     send(a, { t: 'state', room: code, state: { v: 1 } });
-    const state = await stateP;
-    assert.equal(state.state.v, 1);
-    await stateBP;
+    const err = await errP;
+    assert.equal(err.error, 'état non autorisé');
   } finally {
     a.close();
     b.close();
