@@ -7,13 +7,18 @@ Application web de jeux de ludo (type Ludo King), jouable **seul** (contre l'IA)
 - **Interface moderne** : menu, salon et partie stylés (thème sombre,
   glassmorphism, animations de transition).
 - **Mode solo** : 1 humain + 3 joueurs IA (mouvements IA par `chooseMove`).
+- **Modes locaux** : 2, 3 ou 4 joueurs sur le même appareil (pass-and-play,
+  chaque joueur contrôle la couleur de son index).
 - **Mode multi** : création/rejoindre un salon (code à 4 lettres) ; le salon
-  supporte actuellement 2 joueurs. Les états de partie sont synchronisés
-  via le serveur de signaling (message `state`).
-- **Communication audio** : activation du micro par joueur ; les échanges
-  audio se font peer-to-peer via WebRTC (mesh de paires) avec un serveur STUN
-  public. Le micro est diffusé via `getUserMedia` et les SDP/ICE sont relayés
-  par le serveur de signaling.
+  supporte jusqu'à 4 joueurs (couleurs rouge, vert, jaune, bleu). Les états
+  de partie sont synchronisés via le serveur de signaling (message `state`).
+- **Communication audio** : activation du micro par joueur (bouton « Micro »
+  dans le salon et pendant la partie) ; les échanges audio se font
+  peer-to-peer via WebRTC (mesh de paires) avec un serveur STUN
+  public. Un pair de joueurs est relié dès que **les deux** joueurs de la
+  paire ont activé leur micro (initiative de l'offre depuis le joueur de
+  l'id le plus petit). Le micro est diffusé via `getUserMedia` et les SDP/ICE
+  sont relayés par le serveur de signaling.
 - **Application Android** : le projet est enveloppé avec [Capacitor](https://capacitorjs.com/) ; la plateforme Android est générée dans `bibotane-king/android` et le workflow CI assemble un APK (`app-debug.apk`).
 - **Domaine `vlo.kingom.ggff.net`** : point de contact entre le VPS et
   l'application. Le client se connecte au serveur de signaling sur

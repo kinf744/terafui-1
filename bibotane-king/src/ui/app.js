@@ -32,10 +32,16 @@ function showView(name) {
 
 // ── Promesses contrôlées par l'UI ─────────────────────────────────
 function waitRoll() {
-  return new Promise((resolve) => { rollWaiter = resolve; });
+  return new Promise((resolve) => {
+    rollWaiter = resolve;
+    refresh();
+  });
 }
 function waitChoice(moves) {
-  return new Promise((resolve) => { choiceWaiter = resolve; });
+  return new Promise((resolve) => {
+    choiceWaiter = resolve;
+    refresh();
+  });
 }
 function settleRoll(value) {
   if (rollWaiter) { const r = rollWaiter; rollWaiter = null; r(value); }
@@ -48,10 +54,16 @@ function settleChoice(move) {
 window.addEventListener('DOMContentLoaded', () => {
   $('btn-solo').addEventListener('click', startSolo);
   $('btn-multi').addEventListener('click', startMultiCreate);
+  for (const n of [2, 3, 4]) {
+    const btn = $(`#btn-local-${n}`);
+    if (btn) btn.addEventListener('click', () => startLocal(n));
+  }
   const joinBtn = $('btn-join');
   if (joinBtn) joinBtn.addEventListener('click', joinWithCode);
   const voiceBtn = $('btn-voice');
   if (voiceBtn) voiceBtn.addEventListener('click', toggleVoice);
+  const voiceGameBtn = $('#btn-voice-game');
+  if (voiceGameBtn) voiceGameBtn.addEventListener('click', toggleVoice);
   const leaveLobby = $('btn-leave');
   if (leaveLobby) leaveLobby.addEventListener('click', leaveLobbyFlow);
   const leaveGame = $('#btn-leave-game');
@@ -88,6 +100,28 @@ async function startSolo() {
   g.difficulty = 'normal';
   game = g;
   setGameTitle('Partie solo');
+  showView('game');
+  refresh();
+  const hooks = makeHumanGameHooks();
+  const onStep = () => refresh();
+  const drive = async () => {
+    while (!game.gameOver) {
+      await resolveTurn(game, hooks, onStep);
+    }
+  };
+  drive();
+}
+
+// Mode local : plusieurs humains sur le même appareil (2, 3 ou 4 joueurs).
+// Chaque joueur contrôle la couleur de son index ; le dé et les choix de
+// coups sont fournis par les boutons de l'interface.
+async function startLocal(n) {
+  const colors = PLAYERS.slice(0, n);
+  const g = new Game(colors);
+  g.humans = new Set(colors);
+  g.difficulty = 'normal';
+  game = g;
+  setGameTitle('Partie locale (' + n + ' joueurs)');
   showView('game');
   refresh();
   const hooks = makeHumanGameHooks();
@@ -190,9 +224,11 @@ function watchVoiceStates(roomObj) {
 }
 
 function updateVoiceButton() {
-  const el = $('btn-voice');
-  if (!el) return;
-  el.textContent = voiceStates[myId] === true ? 'Micro : on' : 'Micro : off';
+  for (const sel of ['#btn-voice', '#btn-voice-game']) {
+    const el = $(sel);
+    if (!el) continue;
+    el.textContent = voiceStates[myId] === true ? 'Micro : on' : 'Micro : off';
+  }
 }
 
 
@@ -201,7 +237,10 @@ function updateVoiceButton() {
 function startMultiGame(roomObj, id) {
   if (multiGameStarted) return;
   multiGameStarted = true;
-  const colors = ['red', 'green'];
+  // Le moteur Ludo supporte jusqu'à 4 couleurs ; chaque joueur du salon
+  // contrôle la couleur de son index (rouge, vert, jaune, bleu).
+  const n = Math.min(roomObj.players.length, PLAYERS.length);
+  const colors = PLAYERS.slice(0, n);
   const g = new Game(colors);
   g.humans = new Set(colors);
   g.difficulty = 'normal';
@@ -292,9 +331,27 @@ function refresh() {
   const controls = $('#controls');
   if (!controls) return;
   controls.innerHTML = '';
+  const diceEl = $('#dice-area');
+  if (diceEl) {
+    diceEl.textContent = game && game.lastDice !== null ? 'Dé: ' + game.lastDice : '';
+  }
   if (!game || game.gameOver) return;
   const color = game.current;
   if (!game.isHuman(color)) return;
+  if (choiceWaiter) {
+    // Un choix de coup est en attente : proposer les coups légaux.
+    const moves = game.legalMoves(color, game.lastDice);
+    for (let i = 0; i < moves.length; i++) {
+      const b = document.createElement('button');
+      b.textContent = (i + 1) + ') ' + describeMove(game, color, moves[i]);
+      b.addEventListener('click', () => {
+        settleChoice(moves[i]);
+      });
+      controls.appendChild(b);
+    }
+    return;
+  }
+  // Aucun choix en attente : le joueur peut relancer le dé.
   const btn = document.createElement('button');
   btn.id = 'btn-roll';
   btn.textContent = 'Relancer le dé';
@@ -302,19 +359,6 @@ function refresh() {
     settleRoll(rollDie());
   });
   controls.appendChild(btn);
-  if (game.lastDice !== null) {
-    const moves = game.legalMoves(color, game.lastDice);
-    if (moves.length > 1) {
-      for (let i = 0; i < moves.length; i++) {
-        const b = document.createElement('button');
-        b.textContent = (i + 1) + ') ' + describeMove(game, color, moves[i]);
-        b.addEventListener('click', () => {
-          settleChoice(moves[i]);
-        });
-        controls.appendChild(b);
-      }
-    }
-  }
 }
 
 function setGameTitle(t) {
@@ -342,19 +386,25 @@ function toggleVoice() {
   if (voiceManager) {
     if (voiceManager.stream) {
       voiceManager.disable();
+      voiceStates[myId] = false;
     } else {
-      voiceManager.enable().catch((e) => console.error(e));
+      voiceManager.enable().then(() => {
+        voiceStates[myId] = true;
+      }).catch((e) => console.error(e));
     }
+    updateVoiceButton();
+    maybeInitiateVoice();
     return;
   }
   const enabled = voiceStates[myId] !== true;
   voiceStates[myId] = enabled;
   sigClient.send({ t: 'voice', room: room.code, from: myId, enabled });
   updateVoiceButton();
+  maybeInitiateVoice();
 }
 
 // Initialise le VoiceManager pour la salle et démarre les paires
-// lorsque tous les joueurs ont activé le micro.
+// dès que les deux joueurs d'une paire ont activé le micro.
 function setupVoiceForRoom(roomObj, id) {
   const peerIds = roomObj.players.filter((p) => p.id !== id).map((p) => p.id);
   voiceManager = new VoiceManager({ signaling: sigClient, room: roomObj.code, localId: id, peerIds });
@@ -375,11 +425,16 @@ function setupVoiceForRoom(roomObj, id) {
   }
 }
 
+// Démarre la communication audio pour une paire dès que les deux joueurs
+// ont activé leur micro. L'initiateur d'une paire est le joueur de
+// l'id le plus petit (règle anti-glare).
 function maybeInitiateVoice() {
-  if (!voiceManager || !room) return;
+  if (!voiceManager || !room || myId == null) return;
+  if (voiceStates[myId] !== true) return;
   const peerIds = room.players.filter((p) => p.id !== myId).map((p) => p.id);
-  if (peerIds.length > 0 && voiceStates[myId] === true && peerIds.every((id) => voiceStates[id] === true)) {
-    voiceManager.initiate();
+  for (const peerId of peerIds) {
+    if (voiceStates[peerId] !== true) continue;
+    if (myId < peerId) voiceManager.initiatePair(peerId);
   }
 }
 

@@ -39,6 +39,7 @@ export class VoiceManager {
     }
     for (const [peerId, pc] of this.pcs) pc.close();
     this.pcs.clear();
+    this._offersSent.clear();
     this.sendVoiceState(false);
   }
 
@@ -93,19 +94,16 @@ export class VoiceManager {
     }
   }
 
-  // Appelé par le client pour initier l'offre sur les paires.
+  // Appelé par le client pour initier l'offre sur un pair donné.
   // L'initiateur d'une paire est le joueur de l'id le plus petit.
-  initiate() {
-    for (const peerId of this.peerIds) {
-      if (this.localId >= peerId) continue;
-      if (this._offersSent.has(peerId)) continue;
-      this._offersSent.add(peerId);
-      const pc = this.getPC(peerId);
-      pc.createOffer().then((offer) => {
-        return pc.setLocalDescription(offer).then(() => {
-          sendSignal(this.signaling, this.room, this.localId, peerId, { kind: 'offer', sdp: offer.sdp, type: 'offer' });
-        });
+  initiatePair(peerId) {
+    if (this._offersSent.has(peerId)) return;
+    this._offersSent.add(peerId);
+    const pc = this.getPC(peerId);
+    pc.createOffer().then((offer) => {
+      return pc.setLocalDescription(offer).then(() => {
+        sendSignal(this.signaling, this.room, this.localId, peerId, { kind: 'offer', sdp: offer.sdp, type: 'offer' });
       });
-    }
+    });
   }
 }

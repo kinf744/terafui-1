@@ -89,3 +89,35 @@ test('signaling server: salon, micro, signal et état', async () => {
     b.close();
   }
 });
+
+test('signaling server: salon accepte jusqu à 4 joueurs', async () => {
+  const a = await connect();
+  const bs = [];
+  for (let i = 0; i < 3; i++) bs.push(await connect());
+  try {
+    const roomP = waitFor(a, (m) => m.t === 'room');
+    send(a, { t: 'create', id: 'a1' });
+    const roomMsg = await roomP;
+    const code = roomMsg.room.code;
+
+    // Avant les joins : on écoute la salle une fois 4 joueurs présents.
+    const room4P = waitFor(a, (m) => m.t === 'room' && m.room.players.length === 4);
+
+    for (let i = 1; i <= 3; i++) {
+      const joinedP = waitFor(bs[i - 1], (m) => m.t === 'joined');
+      send(bs[i - 1], { t: 'join', code, id: 'p' + i });
+      const joined = await joinedP;
+      assert.equal(joined.room.players.length, i + 1);
+    }
+
+    // Un 5e joueur est refusé : la salle reste à 4.
+    const e = await connect();
+    send(e, { t: 'join', code, id: 'e1' });
+    const room4 = await room4P;
+    assert.equal(room4.room.players.length, 4);
+    e.close();
+  } finally {
+    a.close();
+    for (const b of bs) b.close();
+  }
+});

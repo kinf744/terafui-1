@@ -11,7 +11,8 @@ import { WebSocketServer } from 'ws';
 
 const PORT = Number(process.env.PORT || 8080);
 const ROOT = process.env.ROOT || path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'dist');
-const MAX_PLAYERS = 2;
+// 2 à 4 joueurs (le moteur Ludo supporte jusqu'à 4 couleurs).
+const MAX_PLAYERS = 4;
 
 const rooms = new Map(); // code -> { code, players: Map<id, ws> }
 
