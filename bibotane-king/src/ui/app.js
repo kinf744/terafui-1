@@ -24,7 +24,7 @@ let multiGameStarted = false;
 
 // ── Vues ──────────────────────────────────────────────────────────
 function showView(name) {
-  for (const v of ['menu', 'lobby', 'game']) {
+  for (const v of ['menu', 'lobby', 'game', 'social']) {
     const el = $(`#view-${v}`);
     if (el) el.hidden = v !== name;
   }
@@ -68,6 +68,8 @@ window.addEventListener('DOMContentLoaded', () => {
   if (leaveLobby) leaveLobby.addEventListener('click', leaveLobbyFlow);
   const leaveGame = $('#btn-leave-game');
   if (leaveGame) leaveGame.addEventListener('click', leaveGameFlow);
+  const btnSocial = $('btn-social');
+  if (btnSocial) btnSocial.addEventListener('click', () => showView('social'));
 });
 
 // Hooks partagés : pour un tour humain, on attend la saisie via l'UI

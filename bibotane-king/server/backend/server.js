@@ -104,6 +104,10 @@ async function handle(db, req, res, pathname) {
   if (pathname === '/api/avatars' && req.method === 'GET') {
     return sendJson(res, 200, { avatars: all(db, 'SELECT id, name, kind, description FROM avatars ORDER BY id') });
   }
+  // Catalogue de cadres : public (galerie).
+  if (pathname === '/api/frames' && req.method === 'GET') {
+    return sendJson(res, 200, { frames: all(db, 'SELECT id, name FROM frames ORDER BY id') });
+  }
   // Profil public d'un utilisateur : pas de données sensibles.
   // (le chemin /api/users/search est réservé à l'authentifié)
   let pubM = /^\/api\/users\/([^/]+)$/.exec(pathname);

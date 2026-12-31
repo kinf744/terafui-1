@@ -124,6 +124,10 @@ test('avatars: catalogue, possession, sélection, refus', async () => {
   assert.equal(cat.status, 200);
   assert.ok(cat.json.avatars.some((a) => a.id === 'av-1' && a.kind === 'free'));
   assert.ok(cat.json.avatars.some((a) => a.id === 'av-p1' && a.kind === 'premium'));
+  const frames = await req('GET', '/api/frames');
+  assert.equal(frames.status, 200);
+  assert.ok(frames.json.frames.some((f) => f.id === 'frame-classic'));
+  assert.ok(frames.json.frames.some((f) => f.id === 'frame-neon'));
   const mine = await req('GET', '/api/avatars/mine', { token: u.token });
   assert.equal(mine.status, 200);
   assert.deepEqual(mine.json.avatars, ['av-1', 'av-2', 'av-3', 'av-4']);
