@@ -20,6 +20,7 @@ let voiceManager = null;
 let voiceStates = {};
 let rollWaiter = null;
 let choiceWaiter = null;
+let multiGameStarted = false;
 
 // ── Vues ──────────────────────────────────────────────────────────
 function showView(name) {
@@ -106,6 +107,8 @@ async function startMultiCreate() {
     const res = await createRoomWith(sigClient);
     room = res.room;
     myId = res.id;
+    watchRoomTransition(res.room);
+    watchVoiceStates(res.room);
     if (room.players.length >= 2) {
       startMultiGame(room, myId);
       return;
@@ -122,6 +125,8 @@ async function joinWithCode() {
     const res = await joinRoomWith(sigClient, code);
     room = res.room;
     myId = res.id;
+    watchRoomTransition(res.room);
+    watchVoiceStates(res.room);
     if (room.players.length >= 2) {
       startMultiGame(room, myId);
       return;
@@ -161,10 +166,34 @@ function joinRoomWith(client, code) {
   });
 }
 
+// Démarre la partie multi dès que le salon contient 2 joueurs
+// (le créateur rejoint le salon via un « room » broadcast).
+function watchRoomTransition(roomObj) {
+  if (!sigClient) return;
+  const h = (msg) => {
+    if (msg.t !== 'room' || !msg.room || msg.room.code !== roomObj.code) return;
+    if (msg.room.players.length >= 2) startMultiGame(msg.room, myId);
+  };
+  sigClient.on(h, 'room');
+}
+
+// Suit l'état du micro de chaque joueur (même dans le salon).
+function watchVoiceStates(roomObj) {
+  if (!sigClient) return;
+  const h = (msg) => {
+    if (msg.t !== 'voice' || msg.room !== roomObj.code) return;
+    voiceStates[msg.from] = msg.enabled;
+    maybeInitiateVoice();
+  };
+  sigClient.on(h, 'voice');
+}
+
 
 // Démarre la partie multi quand le salon contient 2 joueurs.
 // Chaque pas de la partie est diffusé à bord via le message "state".
 function startMultiGame(roomObj, id) {
+  if (multiGameStarted) return;
+  multiGameStarted = true;
   const colors = ['red', 'green'];
   const g = new Game(colors);
   g.humans = new Set(colors);
@@ -311,10 +340,9 @@ function toggleVoice() {
     }
     return;
   }
-  const enabled = sigClient._voiceEnabled !== false;
-  sigClient._voiceEnabled = !enabled;
-  sigClient.send({ t: 'voice', room: room.code, from: myId, enabled: !enabled });
-  voiceStates[myId] = !enabled;
+  const enabled = voiceStates[myId] !== true;
+  voiceStates[myId] = enabled;
+  sigClient.send({ t: 'voice', room: room.code, from: myId, enabled });
 }
 
 // Initialise le VoiceManager pour la salle et démarre les paires
@@ -323,26 +351,25 @@ function setupVoiceForRoom(roomObj, id) {
   const peerIds = roomObj.players.filter((p) => p.id !== id).map((p) => p.id);
   voiceManager = new VoiceManager({ signaling: sigClient, room: roomObj.code, localId: id, peerIds });
   sigClient.on((msg) => {
-    if (msg.t === 'voice' && msg.room === roomObj.code) {
-      voiceStates[msg.from] = msg.enabled;
-      maybeInitiateVoice();
-    }
-  }, 'voice');
-  sigClient.on((msg) => {
     if (msg.t === 'signal' && msg.data && msg.data.kind && msg.to === myId) {
       if (voiceManager) {
         voiceManager.handleSignal(msg.from, msg.data).catch((e) => console.error(e));
       }
     }
   }, 'signal');
-  voiceStates[id] = false;
+  // Conserver l'état du micro déjà défini dans le salon.
+  voiceStates[id] = voiceStates[id] ?? false;
   maybeInitiateVoice();
+  // Si le micro était déjà activé dans le salon, on l'active dans le VoiceManager.
+  if (voiceStates[id] === true) {
+    voiceManager.enable().catch((e) => console.error(e));
+  }
 }
 
 function maybeInitiateVoice() {
   if (!voiceManager || !room) return;
   const peerIds = room.players.filter((p) => p.id !== myId).map((p) => p.id);
-  if (peerIds.length > 0 && peerIds.every((id) => voiceStates[id] === true)) {
+  if (peerIds.length > 0 && voiceStates[myId] === true && peerIds.every((id) => voiceStates[id] === true)) {
     voiceManager.initiate();
   }
 }
@@ -354,5 +381,9 @@ function leaveLobbyFlow() {
 }
 
 function leaveGameFlow() {
+  if (voiceManager) {
+    voiceManager.disable();
+    voiceManager = null;
+  }
   showView('menu');
 }

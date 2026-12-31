@@ -42,7 +42,7 @@ jobs:
         run: npm test
 
       - name: Build web (Vite)
-        run: npm run build
+        run: npx vite build
 
       - name: Sync Android project (Capacitor)
         run: npx cap sync android

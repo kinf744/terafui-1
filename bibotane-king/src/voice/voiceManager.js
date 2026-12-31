@@ -18,6 +18,7 @@ export class VoiceManager {
     this.stream = null;
     this.pcs = new Map(); // peerId -> RTCPeerConnection (côté local)
     this.audioEls = new Map(); // peerId -> HTMLAudioElement
+    this._offersSent = new Set(); // peerId déjà initié
   }
 
   async enable() {
@@ -96,14 +97,15 @@ export class VoiceManager {
   // L'initiateur d'une paire est le joueur de l'id le plus petit.
   initiate() {
     for (const peerId of this.peerIds) {
-      if (this.localId < peerId) {
-        const pc = this.getPC(peerId);
-        pc.createOffer().then((offer) => {
-          return pc.setLocalDescription(offer).then(() => {
-            sendSignal(this.signaling, this.room, this.localId, peerId, { kind: 'offer', sdp: offer.sdp, type: 'offer' });
-          });
+      if (this.localId >= peerId) continue;
+      if (this._offersSent.has(peerId)) continue;
+      this._offersSent.add(peerId);
+      const pc = this.getPC(peerId);
+      pc.createOffer().then((offer) => {
+        return pc.setLocalDescription(offer).then(() => {
+          sendSignal(this.signaling, this.room, this.localId, peerId, { kind: 'offer', sdp: offer.sdp, type: 'offer' });
         });
-      }
+      });
     }
   }
 }

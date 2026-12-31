@@ -6,10 +6,11 @@ import http from 'node:http';
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { WebSocketServer } from 'ws';
 
 const PORT = Number(process.env.PORT || 8080);
-const ROOT = process.env.ROOT || path.join(__dirname, '..', 'dist');
+const ROOT = process.env.ROOT || path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'dist');
 const MAX_PLAYERS = 2;
 
 const rooms = new Map(); // code -> { code, players: Map<id, ws> }
@@ -187,3 +188,5 @@ function handleMessage(ws, msg, onError) {
 server.listen(PORT, () => {
   console.log(`Signaling server listening on port ${PORT}, static root: ${ROOT}`);
 });
+
+export { server };
