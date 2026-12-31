@@ -1,7 +1,7 @@
 // Interface sociale BIBOTANE KING (profils, avatars, amis, demandes,
 // messagerie, notifications, blocages). Données via les routes /api.
 
-const API = window.BIBOTANE_API_BASE || 'http://localhost:8081/api';
+const API = window.BIBOTANE_API_BASE || 'https://vlo.kingom.ggff.net/api';
 let token = null;
 
 function esc(v) {

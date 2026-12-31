@@ -70,6 +70,10 @@ server {
     proxy_set_header Host $host;
   }
 
+  location /api {
+    proxy_pass http://127.0.0.1:8081;
+  }
+
   location / {
     proxy_pass http://127.0.0.1:8080;
   }
@@ -77,7 +81,9 @@ server {
 ```
 
 Le client utilise `API_BASE = 'https://vlo.kingom.ggff.net'` et le chemin
-`/ws` (voir `src/net/config.js`).
+`/ws` (voir `src/net/config.js`). L'API REST du backend est aussi exposée
+sur le domaine (`https://vlo.kingom.ggff.net/api`), y compris dans
+`src/ui/social.js` (override possible via `window.BIBOTANE_API_BASE`).
 
 ## Backend (comptes, profils, amis, chat, économie, VIP, tournois)
 
@@ -151,7 +157,8 @@ En local, seuls les tests peuvent être lancés : `npm test`.
 Nous avons suivi les principes de la skill moderne
 [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills)
 (TDD, code review à cinq axes, contraintes, simplification, sécurité,
-performance).
+performance). La skill est installée dans le dépôt, dossier
+`.kilo/skills/` (voir `/.kilo/skills/` à la racine du dépôt).
 
 ## Licence
 
