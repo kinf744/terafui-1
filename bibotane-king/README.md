@@ -113,6 +113,27 @@ Endpoints clés :
 
 Mots de passe : hachés avec scrypt (`salt:hash`), jamais en clair.
 
+## Protocole multijoueur en ligne (serveur autoritaire)
+
+Le serveur de signaling devient l'autorité du jeu en ligne :
+
+- Les clients ne peuvent pas imposer un état de partie : tout message
+  `state` est comparé à l'état autoritaire (`GameSession`, `server/gameSession.js`).
+  Un état différent est rejeté (`state_error`) ; seuls les états exacts sont
+  diffusés, avec un numéro de séquence (`seq`).
+- Les dés sont générés côté serveur (`rollDie` du moteur).
+- Les choix encombrants (plusieurs coups légaux) sont résolus via des
+  intents `choose` (`{t:'choose', room, color, index}`); seul le joueur
+  propriétaire de la couleur concernée peut répondre, et l'index doit être
+  légal.
+- Déduplication : les messages WebSocket portant un `id` sont traités une
+  seule fois (protection contre les messages dupliqués).
+- Reconnexion : après une déconnexion, le joueur garde sa place pendant
+  `RECONNECT_GRACE_MS` (défaut 15 s) ; un `join` avec le même identifiant
+  reprend la place.
+- Matchmaking : `match` (count 2-4) + `joinMatch` créent une salle réelle ;
+  annulation via `cancelMatch` ; timeout `MATCH_TIMEOUT_MS` (défaut 60 s).
+
 ## Build et tests
 
 Le build de l'application est **uniquement** réalisé par GitHub Actions
