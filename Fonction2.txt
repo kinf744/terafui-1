@@ -1,563 +1,344 @@
-MISSION PRINCIPALE : TRANSFORMATION COMPLÈTE DE BIBOTANE KING EN UNE APPLICATION DE LUD0 MULTIJOUEUR DE NIVEAU PROFESSIONNEL
-
-Tu es un ingénieur logiciel senior spécialisé dans le développement de jeux mobiles multijoueurs, les architectures backend, les systèmes temps réel, les interfaces Android/iOS, les systèmes économiques de jeux vidéo et les applications commerciales avec achats intégrés.
-
-Tu travailles directement sur mon projet existant : BIBOTANE KING.
-
-Ton objectif est de faire évoluer considérablement cette application en intégrant un ensemble de fonctionnalités comparables à celles de Ludo King, notamment ses fonctionnalités gratuites, premium, multijoueurs, sociales, compétitives et économiques.
-
-Il ne s'agit pas de créer une simple copie visuelle de Ludo King, mais de développer une application indépendante, complète, originale et professionnelle proposant une expérience de jeu aussi riche, voire meilleure.
-
-Tu dois implémenter les fonctionnalités réellement dans mon projet, et non simplement me proposer des idées ou rédiger un rapport.
-
----
-
-PHASE 1 — AUDIT COMPLET DU PROJET EXISTANT
-
-Avant toute modification, effectue une analyse approfondie de l'intégralité du projet BIBOTANE KING.
-
-Examine notamment :
-
-1. L'architecture générale du projet.
-2. Les langages et frameworks utilisés.
-3. L'organisation des dossiers et fichiers.
-4. Le système de navigation.
-5. Le moteur de jeu Ludo.
-6. Les règles actuelles du jeu.
-7. Le système multijoueur.
-8. Le backend et les API.
-9. La base de données.
-10. Le système d'authentification.
-11. La gestion des utilisateurs.
-12. Le système de profils.
-13. Les fonctionnalités déjà opérationnelles.
-14. Les fonctionnalités partiellement développées.
-15. Les fonctionnalités manquantes.
-16. Les éventuels bugs et failles de sécurité.
-17. Les performances et la consommation de ressources.
-
-IMPORTANT :
-
-- Ne remplace pas inutilement les fonctionnalités existantes.
-- Ne détruis pas les parties fonctionnelles du projet.
-- Ne modifie pas arbitrairement l'architecture.
-- Réutilise les composants déjà disponibles lorsqu'ils sont adaptés.
-- Préserve les données existantes.
-- Identifie les dépendances avant toute modification.
-- Ne crée pas de fonctionnalités fictives dont les boutons ne font rien.
-
-Après cet audit, établis une feuille de route technique et commence immédiatement l'implémentation.
-
-PHASE 2 — MOTEUR DE JEU LUDO COMPLET
-
-Développe un moteur de jeu complet avec toutes les règles nécessaires.
-
-Fonctionnalités :
-
-- Plateau de Ludo complet.
-- Quatre couleurs : rouge, vert, jaune et bleu.
-- Quatre pions par joueur.
-- Déplacement des pions selon les résultats des dés.
-- Lancer de dés animé.
-- Gestion des six.
-- Sortie des pions de la base.
-- Capture des pions adverses.
-- Cases protégées.
-- Cases de départ.
-- Parcours individuel de chaque couleur.
-- Couloirs d'arrivée.
-- Arrivée finale.
-- Détection automatique du gagnant.
-- Gestion des égalités lorsque le mode les autorise.
-- Validation automatique des déplacements.
-- Gestion des déplacements impossibles.
-- Gestion des tours.
-- Gestion des joueurs absents.
-- Abandon et déconnexion.
-- Reconnexion à une partie.
-- Reprise d'une partie interrompue.
-
-Prévoir plusieurs variantes de règles configurables.
-
-Le moteur doit être fiable et empêcher les tricheries liées aux déplacements ou aux résultats des dés.
-
-PHASE 3 — TOUS LES MODES DE JEU
-
-Implémente les différents modes de jeu :
-
-A. Mode hors ligne
-
-- Jouer contre l'ordinateur.
-- Jouer contre plusieurs intelligences artificielles.
-- Jouer à deux sur le même appareil.
-- Jouer à trois sur le même appareil.
-- Jouer à quatre sur le même appareil.
-- Choisir les couleurs.
-- Choisir la difficulté de l'intelligence artificielle.
-- Rejouer immédiatement.
-- Configurer les règles.
-
-B. Mode multijoueur en ligne
-
-- Jouer contre des joueurs du monde entier.
-- Matchmaking automatique.
-- Parties à deux joueurs.
-- Parties à trois joueurs.
-- Parties à quatre joueurs.
-- Création de parties privées.
-- Création de parties publiques.
-- Rejoindre une partie avec un code.
-- Inviter des amis.
-- Accepter ou refuser une invitation.
-- Liste des joueurs présents dans une salle.
-- Affichage du statut des joueurs.
-- Détection des déconnexions.
-- Reconnexion automatique.
-- Reprise de partie après interruption.
-- Gestion des abandons.
-- Remplacement éventuel d'un joueur déconnecté par une intelligence artificielle.
-
-C. Mode équipe
-
-- Deux contre deux.
-- Équipes personnalisables.
-- Communication entre coéquipiers.
-- Classement des équipes.
-- Historique des résultats.
-
-D. Mode compétition
-
-- Tournois.
-- Matchs éliminatoires.
-- Tournois publics.
-- Tournois privés.
-- Compétitions quotidiennes.
-- Compétitions hebdomadaires.
-- Classements des compétiteurs.
-- Récompenses des gagnants.
-
-PHASE 4 — SYSTÈME SOCIAL COMPLET
-
-Développe un véritable réseau social intégré au jeu.
-
-Profils utilisateurs
-
-- Photo de profil.
-- Pseudonyme.
-- Identifiant unique.
-- Niveau du joueur.
-- Expérience XP.
-- Nombre de parties jouées.
-- Nombre de victoires.
-- Nombre de défaites.
-- Taux de victoire.
-- Historique des matchs.
-- Récompenses obtenues.
-- Badges.
-- Statut en ligne ou hors ligne.
-- Personnalisation du profil.
-
-Gestion des amis
-
-- Ajouter un ami.
-- Supprimer un ami.
-- Envoyer une invitation.
-- Accepter une demande.
-- Refuser une demande.
-- Voir les amis connectés.
-- Rejoindre la partie d'un ami lorsque cela est autorisé.
-- Inviter un ami à jouer.
-- Bloquer un utilisateur.
-- Signaler un comportement abusif.
-
-Communication
-
-- Chat textuel pendant les parties.
-- Messages rapides prédéfinis.
-- Émojis.
-- Réactions.
-- Messages privés entre amis.
-- Notifications des messages.
-- Contrôle des utilisateurs pouvant envoyer des messages.
-- Système de modération.
-
-Si le chat vocal est techniquement pertinent, développe également une communication vocale facultative dans les salons compatibles.
-
-PHASE 5 — SYSTÈME ÉCONOMIQUE ET MONNAIES VIRTUELLES
-
-Développe un système économique complet.
-
-Prévoir plusieurs monnaies virtuelles distinctes :
-
-1. Pièces.
-2. Diamants.
-3. Points d'expérience.
-4. Jetons de compétition, si nécessaire.
-
-Fonctionnalités
-
-- Gagner des pièces en jouant.
-- Gagner des pièces après une victoire.
-- Recevoir des récompenses quotidiennes.
-- Gagner des diamants grâce à des missions.
-- Acheter des pièces.
-- Acheter des diamants.
-- Utiliser les monnaies pour acheter des objets.
-- Historique des transactions.
-- Historique des récompenses.
-- Bonus de connexion.
-- Bonus d'activité.
-- Coffres de récompenses.
-- Roue de la fortune.
-- Récompenses aléatoires.
-- Missions quotidiennes.
-- Missions hebdomadaires.
-- Défis spéciaux.
-- Événements saisonniers.
-
-Le système économique doit être entièrement contrôlé par le backend.
-
-Ne jamais faire confiance au solde envoyé par le client Android.
-
-Toutes les transactions doivent être vérifiées côté serveur et protégées contre les doubles dépenses et les manipulations.
-
-PHASE 6 — BOUTIQUE ET PERSONNALISATION PREMIUM
-
-Créer une boutique complète avec les catégories suivantes :
-
-Dés
-
-- Dés classiques.
-- Dés colorés.
-- Dés animés.
-- Dés premium.
-- Dés exclusifs.
-- Collections de dés.
-- Effets visuels lors du lancer.
-
-Pions
-
-- Pions classiques.
-- Pions personnalisés.
-- Pions premium.
-- Pions animés.
-- Collections spéciales.
-
-Plateaux
-
-- Plateau classique.
-- Plateau moderne.
-- Plateau sombre.
-- Plateau lumineux.
-- Plateau nature.
-- Plateau futuriste.
-- Plateaux saisonniers.
-- Plateaux premium.
-
-Autres personnalisations
-
-- Avatars.
-- Cadres de profil.
-- Fonds de profil.
-- Animations.
-- Effets de victoire.
-- Effets de défaite.
-- Emotes.
-- Thèmes sonores.
-- Effets sonores personnalisés.
-
-Prévoir des objets gratuits, des objets achetables avec des monnaies virtuelles et des objets premium.
-
-Les achats doivent être réellement fonctionnels et les objets achetés doivent être conservés dans l'inventaire du joueur.
-
-PHASE 7 — ABONNEMENT PREMIUM BIBOTANE KING
-
-Créer un système d'abonnement inspiré du modèle King Pass de Ludo King, mais avec une identité propre à BIBOTANE KING.
-
-Nom proposé : BIBOTANE VIP.
-
-Prévoir :
-
-- Abonnement mensuel.
-- Abonnement annuel.
-- Offre d'essai si elle est autorisée.
-- Renouvellement automatique selon les règles du magasin.
-- Gestion des abonnements expirés.
-- Restauration des achats.
-- Historique des abonnements.
-
-Avantages VIP
-
-- Expérience sans publicité.
-- Récompenses quotidiennes supplémentaires.
-- Bonus de pièces.
-- Bonus d'expérience.
-- Dés exclusifs.
-- Pions exclusifs.
-- Plateaux exclusifs.
-- Cadres de profil VIP.
-- Emotes exclusives.
-- Récompenses supplémentaires.
-- Accès à des missions premium.
-- Accès à des événements spéciaux.
-- Personnalisation avancée.
-
-Prévoir également un système de progression premium avec des paliers de récompenses gratuits et VIP.
-
-IMPORTANT : les abonnements et achats doivent respecter les systèmes de facturation Google Play et Apple App Store lorsque ces plateformes sont utilisées.
-
-Ne simule jamais un achat comme s'il avait été payé.
-
-PHASE 8 — PUBLICITÉS ET MONÉTISATION
-
-Intégrer un système publicitaire configurable.
-
-Prévoir :
-
-- Bannières publicitaires.
-- Publicités interstitielles.
-- Publicités récompensées.
-- Publicités après certaines parties.
-- Publicités donnant des pièces.
-- Publicités donnant des récompenses.
-- Publicités permettant de multiplier certaines récompenses.
-
-Créer un système permettant de désactiver les publicités pour les abonnés VIP selon les conditions de leur abonnement.
-
-Éviter les publicités excessives qui détériorent l'expérience de jeu.
-
-PHASE 9 — CLASSEMENTS ET PROGRESSION
-
-Créer un système complet de progression.
-
-Expérience
-
-- XP.
-- Niveaux.
-- Progression.
-- Récompenses de niveau.
-- Badges.
-- Succès.
-- Objectifs.
-
-Classements
-
-- Classement mondial.
-- Classement national.
-- Classement régional lorsque les données le permettent.
-- Classement entre amis.
-- Classement quotidien.
-- Classement hebdomadaire.
-- Classement mensuel.
-- Classement des meilleurs joueurs.
-- Classement des meilleurs joueurs par nombre de victoires.
-
-Les classements doivent être calculés à partir de données fiables côté serveur.
-
-PHASE 10 — NOTIFICATIONS
-
-Développer un système de notifications :
-
-- Invitation à une partie.
-- Demande d'ami.
-- Acceptation d'une demande.
-- Ami connecté.
-- Récompense disponible.
-- Mission terminée.
-- Tournoi disponible.
-- Début d'un événement.
-- Récompense quotidienne.
-- Message reçu.
-- Abonnement bientôt expiré.
-- Informations importantes.
-
-Prévoir les notifications internes et push selon les capacités de l'architecture existante.
-
-PHASE 11 — PARAMÈTRES ET EXPÉRIENCE UTILISATEUR
-
-Ajouter un menu de paramètres complet :
-
-- Son activé/désactivé.
-- Musique activée/désactivée.
-- Volume.
-- Vibrations.
-- Langue.
-- Notifications.
-- Confidentialité.
-- Gestion du compte.
-- Modification du pseudonyme.
-- Déconnexion.
-- Suppression du compte.
-- Assistance.
-- Conditions d'utilisation.
-- Politique de confidentialité.
-- Gestion des utilisateurs bloqués.
-
-Prévoir une interface responsive, fluide et adaptée aux petits écrans Android.
-
-PHASE 12 — BACKEND, SÉCURITÉ ET ANTI-TRICHE
-
-La sécurité est une priorité.
-
-Développer ou renforcer :
-
-- Authentification sécurisée.
-- Gestion des sessions.
-- Validation des requêtes.
-- Protection contre les injections.
-- Protection contre les abus d'API.
-- Limitation des requêtes.
-- Vérification des transactions.
-- Protection des monnaies virtuelles.
-- Protection des achats.
-- Protection contre les faux résultats.
-- Validation serveur des mouvements.
-- Génération et validation sécurisées des dés.
-- Protection contre les doubles transactions.
-- Détection des comportements suspects.
-- Journalisation des événements importants.
-- Sauvegardes de données.
-- Gestion des erreurs.
-- Contrôle des accès administrateurs.
-
-Le serveur doit être l'autorité finale concernant les résultats, les déplacements, les récompenses et les transactions des parties en ligne.
-
-PHASE 13 — PANNEAU D'ADMINISTRATION
-
-Si le projet possède déjà un panneau d'administration, examine-le et améliore-le.
-
-Sinon, étudie la possibilité d'en développer un.
-
-Prévoir :
-
-- Gestion des utilisateurs.
-- Consultation des profils.
-- Gestion des comptes suspendus.
-- Gestion des signalements.
-- Gestion des tournois.
-- Gestion des récompenses.
-- Gestion des monnaies virtuelles.
-- Gestion des objets de la boutique.
-- Gestion des abonnements.
-- Gestion des événements.
-- Gestion des publicités.
-- Statistiques globales.
-- Historique des transactions.
-- Journaux de sécurité.
-- Configuration des paramètres du jeu.
-
-Toutes les opérations administratives sensibles doivent être authentifiées, autorisées et journalisées.
-
-PHASE 14 — QUALITÉ, PERFORMANCE ET COMPATIBILITÉ
-
-L'application doit être :
-
-- Rapide.
-- Fluide.
-- Stable.
-- Optimisée pour les appareils Android peu puissants.
-- Compatible avec différentes tailles d'écran.
-- Économe en batterie.
-- Économe en données mobiles.
-- Capable de gérer les connexions instables.
-- Résistante aux déconnexions.
-- Facile à maintenir.
-
-Optimiser les animations et les communications réseau.
-
-Prévoir une gestion correcte des erreurs réseau et des reprises de connexion.
-
-PHASE 15 — TESTS ET VALIDATION
-
-Tester réellement toutes les fonctionnalités développées.
-
-Effectuer notamment :
-
-1. Tests du moteur Ludo.
-2. Tests des règles de déplacement.
-3. Tests des captures.
-4. Tests des parties à deux joueurs.
-5. Tests des parties à quatre joueurs.
-6. Tests des parties privées.
-7. Tests des invitations.
-8. Tests des déconnexions.
-9. Tests des reconnexions.
-10. Tests du chat.
-11. Tests des monnaies.
-12. Tests de la boutique.
-13. Tests des achats.
-14. Tests des abonnements.
-15. Tests des publicités.
-16. Tests des classements.
-17. Tests de sécurité.
-18. Tests de charge du backend.
-
-Ne déclare jamais une fonctionnalité terminée si elle n'a pas été vérifiée.
-
----
-
-MÉTHODE DE TRAVAIL OBLIGATOIRE
-
-Ne tente pas de tout modifier simultanément sans comprendre les dépendances.
-
-Travaille par lots indépendants et cohérents.
-
-Pour chaque lot :
-
-1. Analyse les fichiers concernés.
-2. Identifie les composants réutilisables.
-3. Définis les modifications nécessaires.
-4. Implémente réellement les fonctionnalités.
-5. Effectue les tests.
-6. Corrige les bugs découverts.
-7. Vérifie que les anciennes fonctionnalités fonctionnent toujours.
-8. Documente les changements.
-9. Passe au lot suivant.
-
-Ne t'arrête pas après avoir rédigé le plan d'action.
-
-Continue l'implémentation jusqu'à ce que les fonctionnalités prévues soient réellement développées ou qu'une dépendance technique précise empêche leur réalisation.
-
-Ne crée pas de faux boutons, de faux écrans, de données fictives présentées comme réelles ou de fonctionnalités simulées.
-
-Si une API externe, un compte développeur, une clé API ou une configuration de facturation est nécessaire, identifie précisément cette dépendance et prépare l'intégration sans inventer de credentials.
-
-Ne copie aucun code propriétaire, logo, nom commercial, illustration ou ressource protégée de Ludo King. Crée une identité visuelle originale pour BIBOTANE KING.
-
-RAPPORT FINAL OBLIGATOIRE
-
-À la fin de chaque lot, fournis :
-
-- Les fonctionnalités analysées.
-- Les fonctionnalités déjà présentes.
-- Les fonctionnalités ajoutées.
-- Les fichiers créés.
-- Les fichiers modifiés.
-- Les bugs corrigés.
-- Les tests exécutés.
-- Les tests réussis.
-- Les problèmes encore présents.
-- Les dépendances externes nécessaires.
-
-Présente également un tableau de progression :
-
-Module| État| Tests
-Moteur Ludo| À vérifier| À vérifier
-Multijoueur| À vérifier| À vérifier
-Profils| À vérifier| À vérifier
-Amis et chat| À vérifier| À vérifier
-Boutique| À vérifier| À vérifier
-Monnaies| À vérifier| À vérifier
-VIP| À vérifier| À vérifier
-Publicités| À vérifier| À vérifier
-Tournois| À vérifier| À vérifier
-Classements| À vérifier| À vérifier
-Sécurité| À vérifier| À vérifier
-
-Les états doivent refléter la situation réelle du code, et non des suppositions.
-
-OBJECTIF FINAL :
-
-Faire de BIBOTANE KING une plateforme de Ludo complète, avec une expérience de jeu professionnelle, des fonctionnalités gratuites et premium, un véritable multijoueur en ligne, une économie virtuelle, un système social, des compétitions, des personnalisations et une architecture sécurisée et évolutive.
-
-Commence maintenant par l'audit complet du projet existant, puis passe directement à l'implémentation progressive des fonctionnalités manquantes.
+========================================
+BORUM VPN - RAPPORT DIAGNOSTIC kighmu.txt
+========================================
+Date/Heure exacte : 2026-11-21 10:06:11.438
+Appareil   : ITEL itel P662L
+Android  : 12 (API 31)
+CPU      : armeabi-v7a
+----------------------------------------
+TUNNEL
+  ID         : 1795170546600422440
+  Type       : ssh
+  Statut     : TUN_ETABLIE
+  Adresse    : 
+  Port       : 0
+  SNI        : 
+  Path       : 
+  Host       : 
+  UUID       : 
+  Network    : 
+  Security   : 
+  MTU        : 1300
+----------------------------------------
+RESEAU
+  Disponible : OUI
+----------------------------------------
+ETAPES DE CONNEXION (Orange Fast 3 / SSH Payload)
+------------------------------------------------
+  [2026-11-21 10:06:11.438] 1. Connexion TCP vers :0
+  [2026-11-21 10:06:11.438] 2. Envoi du payload HTTP personnalisÃ©
+  [2026-11-21 10:06:11.438] 3. Rejet des rÃ©ponses HTTP du serveur (301/200/autres)
+  [2026-11-21 10:06:11.438] 4. Envoi de la version client SSH (SSH-2.0-BorumVPN)
+  [2026-11-21 10:06:11.438] 5. Lecture de la version serveur SSH
+  [2026-11-21 10:06:11.438] 6. Handshake SSH (authentification utilisateur/mot de passe)
+  [2026-11-21 10:06:11.438] 7. Ã‰tablissement du tunnel SOCKS5
+  [2026-11-21 10:06:11.438] 8. Plan de donnÃ©es dÃ©marrÃ©
+
+LOGS SSH / BANNIÃˆRES SERVEUR (bruts)
+------------------------------------
+  [2026-11-21 10:06:11.438] Connexion SSH vers :0
+  [2026-11-21 10:06:11.438] Statut actuel : TUN_ETABLIE
+  [2026-11-21 10:06:11.438] BanniÃ¨re SSH : en attente de rÃ©ception...
+  [2026-11-21 10:06:11.438] Message serveur : en attente de rÃ©ception...
+  [2026-11-21 10:06:11.438] VÃ©rification des identifiants (user/pass)...
+  [2026-11-21 10:06:11.438] Erreur dÃ©tectÃ©e : aucune
+
+CONSEILS DEPANNAGE
+  - Si 'overflow reading version string' : le serveur renvoie du HTTP au lieu d'une banniÃ¨re SSH,
+    vÃ©rifiez le format du payload (jetons [crlf] corrects, pas d'enveloppe CONNECT HTTP).
+  - Si 'serveur injoignable' : vÃ©rifiez la connectivitÃ© rÃ©seau vers l'adresse et le port.
+  - Si 'connexion sÃ©curisÃ©e Ã©chouÃ©e' : certificat TLS invalide ou serveur ne parle pas TLS.
+  - Si 'dÃ©lai dÃ©passÃ©' : le serveur ne rÃ©pond pas, problÃ¨me de routage ou firewall.
+  - Si 'accÃ¨s refusÃ©' : identifiants invalides ou compte bloquÃ©.
+  - Si le payload est rejetÃ© : vÃ©rifiez le format HTTP et les [crlf].
+  - Pour MTN 100Mo/150Mo : vÃ©rifiez que votre compte est encore valide
+    et que vous avez du credit de donnÃ©es.
+  - Si le payload est rejetÃ© : vÃ©rifiez le format HTTP et les [crlf]
+  - Fichier : Download/kighmu.txt sur votre telephone.
+========================================
+
+========================================
+LOGS DU TUNNEL GO (en direct)
+========================================
+11:28:37.971  [APP] DÃ©marrage Borum VPN
+11:29:01.465  [APP] DÃ©marrage Borum VPN
+11:29:06.593  [Orange Fast 3] SSH + payload: 99.86.91.72:80 payload=true
+11:39:21.531  [connection] [app] >>> CONNEXION demandee tunnel=1795170546600422440 gen=1 autoReconnect=true
+11:39:21.537  [connection] [app] >>> demarrage boucle de connexion gen=1 tunnel=1795170546600422440 maxAttempts=10 retryDelayMs=5000 autoReconnect=true
+11:39:21.624  [connection] [app] tentative 1/10 gen=1 tunnel=1795170546600422440 retryDelayMs=5000
+11:39:22.224  [connection] [app] TUN etablie fd=124 gen=1 tentative=1
+11:39:22  [udp] Connecting udp server from udp setting
+11:39:22  [udp] started Tunnel Thread
+11:39:22  [udp] Please wait a moment
+11:39:22  [udp] starting tunnel service
+11:39:22.459  [connection] [app] controleur Go publie gen=1 tentative=1
+10:39:22.468  [connection] [session] starting session
+10:39:22.482  [connection] [session] mode=single active="1795170546600422440"
+10:39:22.484  [journal] [session] starting helper "Orange Fast 3"
+10:39:22.484  [connection] [ssh] profile "Orange Fast 3" (id=1795170546600422440)
+10:39:22.484  [connection] [ssh]   type=ssh protocol=SSH-payload engine=native (in-process SSH)
+10:39:22.485  [connection] [ssh]   target=99.86.91.72:80
+10:39:22.485  [connection] [ssh]   user=danaelssh-damope auth: password=on private_key=off passphrase=off
+10:39:22.485  [connection] [ssh]   payload: GET / HTTP/1.1[crlf]FoxNews.com[crlf]Host: m.batch.com[crlf][crlf]X / HTTP/1.1[crlf]bing.com[crlf]Host: [host][crlf][crlf]GET /tieme HTTP/1.1[crlf]Host: d76eob7wpy03j.cloudfront.net[crlf]Backend: crasâ€¦
+10:39:22.485  [connection] [ssh]   udpgw: port=(global) transparent_dns=on
+10:39:22.523  [journal] [ssh] payload envoye: GET / HTTP/1.1
+FoxNews.com
+Host: m.batch.com
+
+X / HTTP/1.1
+bing.com
+Host: 99.86.91.72
+
+GET /tieme HTTP/1.1
+Host: d76eob7wpy03j.cloudfront.net
+Backend: crashlyticsreports-pa.googleapis.com
+Upgrade: websocket
+Connection: Upgrade
+User-agent:
+
+
+10:39:22.527  [journal] [ssh] payload envoye avec succes (255 bytes)
+10:39:27.528  [journal] [ssh] reponse HTTP lue (2295 bytes), recherche SSH- dans le flux
+10:39:27.529  [journal] [ssh] apercu reponse HTTP: HTTP/1.1 301 Moved Permanently
+|Server: CloudFront
+|Date: Fri, 20 Nov 2026 10:39:23 GMT
+|Content-Type: text/html
+|Content-Length: 167
+|Connection: keep-alive
+|Location: https://m.batch.com/
+|X-Cache: 
+11:39:27.562  [error] [app] plan de donnÃ©es ECHEC gen=1 tentative=1 tunnel=1795170546600422440 erreur={"error":"start tunnel Orange Fast 3: ssh dial failed: ssh server version read: no SSH banner after HTTP"}
+11:39:27.564  [error] [udp] SSH connection failed : {"error":"start tunnel Orange Fast 3: ssh dial failed: ssh server version read: no SSH banner after HTTP"}
+11:39:27.566  [error] [app] tentative 1/10 ECHEC gen=1 tunnel=1795170546600422440 type=java.lang.IllegalStateException msg=data plane: {"error":"start tunnel Orange Fast 3: ssh dial failed: ssh server version read: no SSH banner after HTTP"} stack=java.lang.IllegalStateException: data plane: {"error":"start tunnel Orange Fast 3: ssh dial failed: ssh server version read: no SSH banner after HTTP"}
+	at com.borum.vpn.TasVpnService.W(Unknown Source:846)
+	at com.borum.vpn.TasVpnService.J(Unknown Source:0)
+	at com.borum.vpn.TasVpnService.a(Unknown Source:0)
+	at n0.b3.run(Unknown Source:6)
+	at java.lang.Thread.run(Thread.java:920)
+
+11:39:27.681  [warning] [app] connect attempt 1/10 failed: data plane: {"error":"start tunnel Orange Fast 3: ssh dial failed: ssh server version read: no SSH banner after HTTP"} - retrying
+11:39:32.704  [connection] [app] tentative 2/10 gen=1 tunnel=1795170546600422440 retryDelayMs=5000
+11:39:32.959  [connection] [app] TUN etablie fd=126 gen=1 tentative=2
+11:39:33  [udp] Connecting udp server from udp setting
+11:39:33  [udp] started Tunnel Thread
+11:39:33  [udp] Please wait a moment
+11:39:33  [udp] starting tunnel service
+11:39:33.152  [connection] [app] controleur Go publie gen=1 tentative=2
+10:39:33.153  [connection] [session] starting session
+10:39:33.157  [connection] [session] mode=single active="1795170546600422440"
+10:39:33.157  [journal] [session] starting helper "Orange Fast 3"
+10:39:33.157  [connection] [ssh] profile "Orange Fast 3" (id=1795170546600422440)
+10:39:33.157  [connection] [ssh]   type=ssh protocol=SSH-payload engine=native (in-process SSH)
+10:39:33.157  [connection] [ssh]   target=99.86.91.72:80
+10:39:33.157  [connection] [ssh]   user=danaelssh-damope auth: password=on private_key=off passphrase=off
+10:39:33.157  [connection] [ssh]   payload: GET / HTTP/1.1[crlf]FoxNews.com[crlf]Host: m.batch.com[crlf][crlf]X / HTTP/1.1[crlf]bing.com[crlf]Host: [host][crlf][crlf]GET /tieme HTTP/1.1[crlf]Host: d76eob7wpy03j.cloudfront.net[crlf]Backend: crasâ€¦
+10:39:33.158  [connection] [ssh]   udpgw: port=(global) transparent_dns=on
+10:39:33.223  [journal] [ssh] payload envoye: GET / HTTP/1.1
+FoxNews.com
+Host: m.batch.com
+
+X / HTTP/1.1
+bing.com
+Host: 99.86.91.72
+
+GET /tieme HTTP/1.1
+Host: d76eob7wpy03j.cloudfront.net
+Backend: crashlyticsreports-pa.googleapis.com
+Upgrade: websocket
+Connection: Upgrade
+User-agent:
+
+
+10:39:33.224  [journal] [ssh] payload envoye avec succes (255 bytes)
+10:39:38.224  [journal] [ssh] reponse HTTP lue (2295 bytes), recherche SSH- dans le flux
+10:39:38.225  [journal] [ssh] apercu reponse HTTP: HTTP/1.1 301 Moved Permanently
+|Server: CloudFront
+|Date: Fri, 20 Nov 2026 10:39:34 GMT
+|Content-Type: text/html
+|Content-Length: 167
+|Connection: keep-alive
+|Location: https://m.batch.com/
+|X-Cache: 
+11:39:38.237  [error] [app] plan de donnÃ©es ECHEC gen=1 tentative=2 tunnel=1795170546600422440 erreur={"error":"start tunnel Orange Fast 3: ssh dial failed: ssh server version read: no SSH banner after HTTP"}
+11:39:38.238  [error] [udp] SSH connection failed : {"error":"start tunnel Orange Fast 3: ssh dial failed: ssh server version read: no SSH banner after HTTP"}
+11:39:38.239  [error] [app] tentative 2/10 ECHEC gen=1 tunnel=1795170546600422440 type=java.lang.IllegalStateException msg=data plane: {"error":"start tunnel Orange Fast 3: ssh dial failed: ssh server version read: no SSH banner after HTTP"} stack=java.lang.IllegalStateException: data plane: {"error":"start tunnel Orange Fast 3: ssh dial failed: ssh server version read: no SSH banner after HTTP"}
+	at com.borum.vpn.TasVpnService.W(Unknown Source:846)
+	at com.borum.vpn.TasVpnService.J(Unknown Source:0)
+	at com.borum.vpn.TasVpnService.a(Unknown Source:0)
+	at n0.b3.run(Unknown Source:6)
+	at java.lang.Thread.run(Thread.java:920)
+
+11:39:38.312  [warning] [app] connect attempt 2/10 failed: data plane: {"error":"start tunnel Orange Fast 3: ssh dial failed: ssh server version read: no SSH banner after HTTP"} - retrying
+11:39:43.334  [connection] [app] tentative 3/10 gen=1 tunnel=1795170546600422440 retryDelayMs=5000
+11:39:43.532  [connection] [app] TUN etablie fd=104 gen=1 tentative=3
+11:39:43  [udp] Connecting udp server from udp setting
+11:39:43  [udp] started Tunnel Thread
+11:39:43  [udp] Please wait a moment
+11:39:43  [udp] starting tunnel service
+11:39:43.738  [connection] [app] controleur Go publie gen=1 tentative=3
+10:39:43.739  [connection] [session] starting session
+10:39:43.743  [connection] [session] mode=single active="1795170546600422440"
+10:39:43.743  [journal] [session] starting helper "Orange Fast 3"
+10:39:43.743  [connection] [ssh] profile "Orange Fast 3" (id=1795170546600422440)
+10:39:43.743  [connection] [ssh]   type=ssh protocol=SSH-payload engine=native (in-process SSH)
+10:39:43.743  [connection] [ssh]   target=99.86.91.72:80
+10:39:43.743  [connection] [ssh]   user=danaelssh-damope auth: password=on private_key=off passphrase=off
+10:39:43.743  [connection] [ssh]   payload: GET / HTTP/1.1[crlf]FoxNews.com[crlf]Host: m.batch.com[crlf][crlf]X / HTTP/1.1[crlf]bing.com[crlf]Host: [host][crlf][crlf]GET /tieme HTTP/1.1[crlf]Host: d76eob7wpy03j.cloudfront.net[crlf]Backend: crasâ€¦
+10:39:43.744  [connection] [ssh]   udpgw: port=(global) transparent_dns=on
+10:39:43.821  [journal] [ssh] payload envoye: GET / HTTP/1.1
+FoxNews.com
+Host: m.batch.com
+
+X / HTTP/1.1
+bing.com
+Host: 99.86.91.72
+
+GET /tieme HTTP/1.1
+Host: d76eob7wpy03j.cloudfront.net
+Backend: crashlyticsreports-pa.googleapis.com
+Upgrade: websocket
+Connection: Upgrade
+User-agent:
+
+
+10:39:43.822  [journal] [ssh] payload envoye avec succes (255 bytes)
+10:39:48.824  [journal] [ssh] reponse HTTP lue (2295 bytes), recherche SSH- dans le flux
+10:39:48.824  [journal] [ssh] apercu reponse HTTP: HTTP/1.1 301 Moved Permanently
+|Server: CloudFront
+|Date: Fri, 20 Nov 2026 10:39:45 GMT
+|Content-Type: text/html
+|Content-Length: 167
+|Connection: keep-alive
+|Location: https://m.batch.com/
+|X-Cache: 
+11:39:48.837  [error] [app] plan de donnÃ©es ECHEC gen=1 tentative=3 tunnel=1795170546600422440 erreur={"error":"start tunnel Orange Fast 3: ssh dial failed: ssh server version read: no SSH banner after HTTP"}
+11:39:48.840  [error] [udp] SSH connection failed : {"error":"start tunnel Orange Fast 3: ssh dial failed: ssh server version read: no SSH banner after HTTP"}
+11:39:48.842  [error] [app] tentative 3/10 ECHEC gen=1 tunnel=1795170546600422440 type=java.lang.IllegalStateException msg=data plane: {"error":"start tunnel Orange Fast 3: ssh dial failed: ssh server version read: no SSH banner after HTTP"} stack=java.lang.IllegalStateException: data plane: {"error":"start tunnel Orange Fast 3: ssh dial failed: ssh server version read: no SSH banner after HTTP"}
+	at com.borum.vpn.TasVpnService.W(Unknown Source:846)
+	at com.borum.vpn.TasVpnService.J(Unknown Source:0)
+	at com.borum.vpn.TasVpnService.a(Unknown Source:0)
+	at n0.b3.run(Unknown Source:6)
+	at java.lang.Thread.run(Thread.java:920)
+
+11:39:48.934  [warning] [app] connect attempt 3/10 failed: data plane: {"error":"start tunnel Orange Fast 3: ssh dial failed: ssh server version read: no SSH banner after HTTP"} - retrying
+11:39:53.954  [connection] [app] tentative 4/10 gen=1 tunnel=1795170546600422440 retryDelayMs=5000
+11:39:54.184  [connection] [app] TUN etablie fd=106 gen=1 tentative=4
+11:39:54  [udp] Connecting udp server from udp setting
+11:39:54  [udp] started Tunnel Thread
+11:39:54  [udp] Please wait a moment
+11:39:54  [udp] starting tunnel service
+11:39:54.392  [connection] [app] controleur Go publie gen=1 tentative=4
+10:39:54.394  [connection] [session] starting session
+10:39:54.409  [connection] [session] mode=single active="1795170546600422440"
+10:39:54.410  [journal] [session] starting helper "Orange Fast 3"
+10:39:54.410  [connection] [ssh] profile "Orange Fast 3" (id=1795170546600422440)
+10:39:54.410  [connection] [ssh]   type=ssh protocol=SSH-payload engine=native (in-process SSH)
+10:39:54.410  [connection] [ssh]   target=99.86.91.72:80
+10:39:54.410  [connection] [ssh]   user=danaelssh-damope auth: password=on private_key=off passphrase=off
+10:39:54.410  [connection] [ssh]   payload: GET / HTTP/1.1[crlf]FoxNews.com[crlf]Host: m.batch.com[crlf][crlf]X / HTTP/1.1[crlf]bing.com[crlf]Host: [host][crlf][crlf]GET /tieme HTTP/1.1[crlf]Host: d76eob7wpy03j.cloudfront.net[crlf]Backend: crasâ€¦
+10:39:54.411  [connection] [ssh]   udpgw: port=(global) transparent_dns=on
+10:39:54.472  [journal] [ssh] payload envoye: GET / HTTP/1.1
+FoxNews.com
+Host: m.batch.com
+
+X / HTTP/1.1
+bing.com
+Host: 99.86.91.72
+
+GET /tieme HTTP/1.1
+Host: d76eob7wpy03j.cloudfront.net
+Backend: crashlyticsreports-pa.googleapis.com
+Upgrade: websocket
+Connection: Upgrade
+User-agent:
+
+
+10:39:54.473  [journal] [ssh] payload envoye avec succes (255 bytes)
+10:39:59.474  [journal] [ssh] reponse HTTP lue (2295 bytes), recherche SSH- dans le flux
+10:39:59.474  [journal] [ssh] apercu reponse HTTP: HTTP/1.1 301 Moved Permanently
+|Server: CloudFront
+|Date: Fri, 20 Nov 2026 10:39:55 GMT
+|Content-Type: text/html
+|Content-Length: 167
+|Connection: keep-alive
+|Location: https://m.batch.com/
+|X-Cache: 
+11:39:59.489  [error] [app] plan de donnÃ©es ECHEC gen=1 tentative=4 tunnel=1795170546600422440 erreur={"error":"start tunnel Orange Fast 3: ssh dial failed: ssh server version read: no SSH banner after HTTP"}
+11:39:59.490  [error] [udp] SSH connection failed : {"error":"start tunnel Orange Fast 3: ssh dial failed: ssh server version read: no SSH banner after HTTP"}
+11:39:59.492  [error] [app] tentative 4/10 ECHEC gen=1 tunnel=1795170546600422440 type=java.lang.IllegalStateException msg=data plane: {"error":"start tunnel Orange Fast 3: ssh dial failed: ssh server version read: no SSH banner after HTTP"} stack=java.lang.IllegalStateException: data plane: {"error":"start tunnel Orange Fast 3: ssh dial failed: ssh server version read: no SSH banner after HTTP"}
+	at com.borum.vpn.TasVpnService.W(Unknown Source:846)
+	at com.borum.vpn.TasVpnService.J(Unknown Source:0)
+	at com.borum.vpn.TasVpnService.a(Unknown Source:0)
+	at n0.b3.run(Unknown Source:6)
+	at java.lang.Thread.run(Thread.java:920)
+
+11:39:59.592  [warning] [app] connect attempt 4/10 failed: data plane: {"error":"start tunnel Orange Fast 3: ssh dial failed: ssh server version read: no SSH banner after HTTP"} - retrying
+11:40:04.613  [connection] [app] tentative 5/10 gen=1 tunnel=1795170546600422440 retryDelayMs=5000
+11:40:04.834  [connection] [app] TUN etablie fd=107 gen=1 tentative=5
+11:40:05  [udp] Connecting udp server from udp setting
+11:40:05  [udp] started Tunnel Thread
+11:40:05  [udp] Please wait a moment
+11:40:05  [udp] starting tunnel service
+11:40:05.040  [connection] [app] controleur Go publie gen=1 tentative=5
+10:40:05.041  [connection] [session] starting session
+10:40:05.045  [connection] [session] mode=single active="1795170546600422440"
+10:40:05.045  [journal] [session] starting helper "Orange Fast 3"
+10:40:05.045  [connection] [ssh] profile "Orange Fast 3" (id=1795170546600422440)
+10:40:05.045  [connection] [ssh]   type=ssh protocol=SSH-payload engine=native (in-process SSH)
+10:40:05.045  [connection] [ssh]   target=99.86.91.72:80
+10:40:05.045  [connection] [ssh]   user=danaelssh-damope auth: password=on private_key=off passphrase=off
+10:40:05.045  [connection] [ssh]   payload: GET / HTTP/1.1[crlf]FoxNews.com[crlf]Host: m.batch.com[crlf][crlf]X / HTTP/1.1[crlf]bing.com[crlf]Host: [host][crlf][crlf]GET /tieme HTTP/1.1[crlf]Host: d76eob7wpy03j.cloudfront.net[crlf]Backend: crasâ€¦
+10:40:05.046  [connection] [ssh]   udpgw: port=(global) transparent_dns=on
+10:40:05.121  [journal] [ssh] payload envoye: GET / HTTP/1.1
+FoxNews.com
+Host: m.batch.com
+
+X / HTTP/1.1
+bing.com
+Host: 99.86.91.72
+
+GET /tieme HTTP/1.1
+Host: d76eob7wpy03j.cloudfront.net
+Backend: crashlyticsreports-pa.googleapis.com
+Upgrade: websocket
+Connection: Upgrade
+User-agent:
+
+
+10:40:05.121  [journal] [ssh] payload envoye avec succes (255 bytes)
+10:40:10.047  [journal] [ssh] reponse HTTP lue (2338 bytes), recherche SSH- dans le flux
+10:40:10.048  [journal] [ssh] apercu reponse HTTP: HTTP/1.1 301 Moved Permanently
+|Server: CloudFront
+|Date: Fri, 20 Nov 2026 10:40:06 GMT
+|Content-Type: text/html
+|Content-Length: 167
+|Connection: keep-alive
+|Location: https://m.batch.com/
+|X-Cache: 
+10:40:10.048  [journal] [ssh] banniere SSH trouvee: SSH-2.0-OpenSSH_9.6p1 Ubuntu-3ubuntu13.20
+10:40:10.048  [journal] [ssh] appel ssh.NewClientConn (envoi version client, echange de clÃ©s, auth)
+10:40:10.067  [journal] [ssh] envoi version client SSH: SSH-2.0-Go
+10:40:23.463  [journal] [ssh-banner] tg: https://t.me/danaelssh
+10:40:27.253  [journal] [ssh] session SSH etablie avec succes
+10:40:27.253  [journal] [ssh-banner] server version: SSH-2.0-OpenSSH_9.6p1 Ubuntu-3ubuntu13.20
+10:40:32.279  [connection] [ssh] SOCKS5 ready on 127.0.0.1:45565 (protocol SSH-payload)
+10:40:32.279  [connection] [ssh] tunnel "Orange Fast 3" RUNNING
+11:40:32.364  [connection] [app] plan de donnÃ©es demarre gen=1 tentative=5 tunnel=1795170546600422440
+11:40:32  [udp-ok] SSH Connected Successfully
+11:40:32  [udp] Using dns : 8.8.8.8, 1.1.1.1
+11:40:32  [udp] Routes: 0.0.0.0/0 (TUN 10.8.0.2/32, MTU 1300)
+11:40:32  [udp] DNS forwarding started
+11:40:32  [udp-ok] routing through SSH
+11:40:32  [ready] You are ready to go
+11:40:32.492  [connection] [app] connected (1795170546600422440)
+10:40:39.239  [journal] [ssh-message] Welcome to Ubuntu 24.04.5 LTS (GNU/Linux 6.8.0-147-generic x86_64)
+10:40:39.239  [journal] [ssh-message] * Documentation:  https://help.ubuntu.com
+10:40:39.239  [journal] [ssh-message] * Management:     https://landscape.canonical.com
+10:40:39.239  [journal] [ssh-message] * Support:        https://ubuntu.com/pro
+10:40:39.239  [journal] [ssh-message] System information as of Mon Nov 16 10:19:55 UTC 2026
+10:40:39.240  [journal] [ssh-message] System load:  0.89               Processes:             534
+10:40:39.240  [journal] [ssh-message] Usage of /:   14.1% of 57.08GB   Users logged in:       0
+10:40:39.240  [journal] [ssh-message] Memory usage: 81%                IPv4 address for ens6: 74.208.117.157
+10:44:22.763  [connection] [ssh] SOCKS5 -> 204.152.219.23:8985 refuse (ssh: rejected: connect failed (Connection refused)) apres 2.396s
+10:44:22.766  [connection] [ssh] SOCKS5 -> 204.152.219.23:8985 refuse (ssh: rejected: connect failed (Connection refused)) apres 2.447s
+10:44:24.432  [connection] [ssh] SOCKS5 -> 204.152.219.23:8985 refuse (ssh: rejected: connect failed (Connectio
